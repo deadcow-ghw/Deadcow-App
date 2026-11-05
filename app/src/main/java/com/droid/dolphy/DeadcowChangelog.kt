@@ -32,9 +32,19 @@ object DeadcowChangelog {
 
     val ENTRIES = listOf(
         ChangelogEntry(
-            version = "v1.20",
+            version = "v1.22",
             date = "Novembre 2026",
             isCurrent = true,
+            items = listOf(
+                "🐂 Logs & Notifications Discord Webhook : Intégration d'un système d'alerte en direct vers votre salon Discord pour chaque événement majeur (démarrage, crash fatal, lancements d'attaques BLE/Jammer, Hotspot Wi-Fi, BadUSB, NFC, Level Up et mises à jour).",
+                "⚡ Envoi non-bloquant & sécurisé : File d'attente asynchrone avec coroutines, respect du rate-limit Discord et capture d'urgence des crashs avec stack trace complète.",
+                "⚙️ Contrôle total dans les Paramètres : Bouton d'activation/désactivation du webhook et outil de test manuel avec notification immédiate."
+            )
+        ),
+        ChangelogEntry(
+            version = "v1.20",
+            date = "Novembre 2026",
+            isCurrent = false,
             items = listOf(
                 "📶 Nouveau module Générateur Wi-Fi & Hotspot : Génération instantanée de réseaux (paroles complètes de Rickroll, phrases trolls & geeks, aléatoire ou personnalisé), lancement d'un vrai Point d'accès local Android avec QR code instantané pour permettre aux autres appareils de s'y connecter, et export pour ESP32 / Flipper Zero.",
                 "🔍 Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",

@@ -3443,6 +3443,8 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
     var showAuthDialog by remember { mutableStateOf(false) }
     var showChangelogDialog by remember { mutableStateOf(false) }
     var showLeaderboardDialog by remember { mutableStateOf(false) }
+    var discordWebhookEnabled by remember { mutableStateOf(DeadcowDiscordLogger.isWebhookEnabled(context)) }
+    var isSendingDiscordTest by remember { mutableStateOf(false) }
 
     val appVersion = remember {
         runCatching {
@@ -4260,6 +4262,79 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
                                 }
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
+                        }
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    text = "Logs & Webhook Discord",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = accentColor,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)
+                )
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+                    shape = RoundedCornerShape(28.dp),
+                    contentPadding = 0.dp
+                ) {
+                    Column {
+                        SettingsItem {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_discord),
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Alertes & Logs Discord", style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    text = if (discordWebhookEnabled) "Actif • Notification à chaque événement" else "Désactivé",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (discordWebhookEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = discordWebhookEnabled,
+                                onCheckedChange = { enabled ->
+                                    discordWebhookEnabled = enabled
+                                    DeadcowDiscordLogger.setWebhookEnabled(context, enabled)
+                                }
+                            )
+                        }
+                        MaterialDivider()
+                        SettingsItem(onClick = {
+                            if (!discordWebhookEnabled) {
+                                Toast.makeText(context, "Activez d'abord les logs Discord ci-dessus", Toast.LENGTH_SHORT).show()
+                                return@SettingsItem
+                            }
+                            if (isSendingDiscordTest) return@SettingsItem
+                            isSendingDiscordTest = true
+                            DeadcowDiscordLogger.sendTestNotification(context) { success, msg ->
+                                isSendingDiscordTest = false
+                                Toast.makeText(context, msg ?: (if (success) "Test réussi !" else "Échec"), Toast.LENGTH_SHORT).show()
+                            }
+                        }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Send,
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Envoyer une alerte de test", style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    text = if (isSendingDiscordTest) "Envoi en cours vers Discord..." else "Vérifier la réception sur votre serveur",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

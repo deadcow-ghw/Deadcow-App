@@ -114,6 +114,9 @@ object WifiHotspotManager {
 
                     activeSsid = ssid
                     activePassword = pass
+                    runCatching {
+                        DeadcowDiscordLogger.logWifiHotspot(context, "STARTED", ssid, 6, if (pass.isNotBlank()) "WPA2-PSK" else "Open (Sans mot de passe)")
+                    }
 
                     val qrPayload = if (pass.isNotBlank()) {
                         "WIFI:T:WPA;S:$ssid;P:$pass;;"
@@ -157,6 +160,7 @@ object WifiHotspotManager {
     }
 
     fun stop() {
+        val prevSsid = activeSsid
         try {
             reservation?.close()
         } catch (_: Exception) {}
@@ -165,6 +169,11 @@ object WifiHotspotManager {
         activePassword = null
         qrBitmap = null
         isStarting = false
+        if (prevSsid != null) {
+            runCatching {
+                DeadcowDiscordLogger.logWifiHotspot(context, "STOPPED", prevSsid)
+            }
+        }
     }
 }
 

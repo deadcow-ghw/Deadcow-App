@@ -174,6 +174,34 @@ object DolphyRepository {
                 wifiBruteSuccessCount = nextWifiBrute,
                 dolphinName = current.dolphinName,
             )
+            val prevLevel = current.level
+            val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
+            if (newAppLevel > prevLevel) {
+                runCatching {
+                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
+                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
+                }
+            }
+
+            when (deed) {
+                DolphinDeed.BadUsbPlayScript -> runCatching {
+                    DeadcowDiscordLogger.logBadUsbExecution(appContext, "Script USB DuckyScript", "USB-HID")
+                }
+                DolphinDeed.NfcReadSuccess -> runCatching {
+                    DeadcowDiscordLogger.logNfcAction(appContext, "Lecture NFC Réussie", "Tag NFC capturé")
+                }
+                DolphinDeed.NfcEmulate -> runCatching {
+                    DeadcowDiscordLogger.logNfcAction(appContext, "Émulation NFC", "Émulation de carte HCE active")
+                }
+                DolphinDeed.IrSend -> runCatching {
+                    DeadcowDiscordLogger.logIrTransmit(appContext, "Télécommande Universelle", "Infrarouge")
+                }
+                DolphinDeed.WifiBruteSuccess -> runCatching {
+                    DeadcowDiscordLogger.logWifiHotspot(appContext, "SUCCESS", "Clé ou Poignée de main capturée", 6, "WPA2")
+                }
+                else -> {}
+            }
+
             DeadcowBackupManager.autoBackup(appContext)
         }
     }
@@ -201,6 +229,14 @@ object DolphyRepository {
                 blePacketsSent = newTotal,
                 icounter = nextIcounter
             )
+            val prevLevel = current.level
+            val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
+            if (newAppLevel > prevLevel) {
+                runCatching {
+                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
+                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
+                }
+            }
             DeadcowBackupManager.autoBackup(appContext)
         }
     }
@@ -228,6 +264,14 @@ object DolphyRepository {
                 nrfDevicesFound = newTotal,
                 icounter = nextIcounter
             )
+            val prevLevel = current.level
+            val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
+            if (newAppLevel > prevLevel) {
+                runCatching {
+                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
+                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
+                }
+            }
             DeadcowBackupManager.autoBackup(appContext)
         }
     }

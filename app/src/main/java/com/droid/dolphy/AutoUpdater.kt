@@ -150,6 +150,14 @@ object AutoUpdater {
 
                 showUpdateNotification(appContext, remoteRelease)
                 _state.value = AutoUpdateState.Available(remoteRelease)
+                runCatching {
+                    DeadcowDiscordLogger.logUpdateEvent(
+                        appContext,
+                        "NOUVELLE_VERSION",
+                        remoteRelease.versionName,
+                        "Build ${remoteRelease.versionCode} (${remoteRelease.tagName}) disponible."
+                    )
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Auto-update check failed", e)
                 _state.value = AutoUpdateState.Error(e.message ?: "Erreur inconnue")
