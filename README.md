@@ -28,6 +28,18 @@ Ce fork est dédié :
 
 ---
 
+## 🔒 Sécurité
+
+Deadcow applique plusieurs durcissements de sécurité :
+
+- **Aucun secret dans le dépôt** : le keystore de signature (`deadcow-release.jks`) et ses mots de passe ne sont jamais committés sur Git. Ils sont lus depuis `keystore.properties` (gitignoré) ou les variables d'environnement `DEADCOW_STORE_PASSWORD` et `DEADCOW_KEY_PASSWORD`.
+- **Sauvegarde ADB désactivée** : `android:allowBackup="false"` empêche l'extraction des données de l'application via `adb backup`.
+- **Trafic HTTPS uniquement** : `android:usesCleartextTraffic="false"` bloque tout trafic HTTP en clair.
+- **Vérification de signature des mises à jour** : le système d'auto-mise à jour vérifie que l'APK téléchargé est signé avec le même certificat que l'application installée (fail-closed). Si la signature ne correspond pas, l'installation est bloquée.
+- **Politique de sécurité complète** : voir [`SECURITY.md`](SECURITY.md).
+
+---
+
 ## 🚀 Arsenal & Fonctionnalités
 
 ### 📡 Infrarouge (IR)
@@ -93,7 +105,9 @@ Pour compiler l'APK Deadcow directement sur votre machine Linux :
      `app/build/outputs/apk/debug/app-debug.apk`
    * **Pour un APK Release optimisé** :
      ```bash
-     ./gradlew assembleRelease
+     export DEADCOW_STORE_PASSWORD="votre_mot_de_passe_keystore"
+export DEADCOW_KEY_PASSWORD="votre_mot_de_passe_cle"
+./gradlew assembleRelease
      ```
      L'APK généré sera situé dans :  
      `app/build/outputs/apk/release/app-release.apk`
