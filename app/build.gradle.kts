@@ -61,8 +61,8 @@ android {
             }
             val envStorePass = System.getenv("DEADCOW_STORE_PASSWORD")
             val envKeyPass = System.getenv("DEADCOW_KEY_PASSWORD")
-            if (envStorePass.isNotEmpty()) storePass = envStorePass
-            if (envKeyPass.isNotEmpty()) keyPass = envKeyPass
+            if (envStorePass?.isNotEmpty() == true) storePass = envStorePass
+            if (envKeyPass?.isNotEmpty() == true) keyPass = envKeyPass
 
             if (ksFile.exists()) {
                 storeFile = ksFile

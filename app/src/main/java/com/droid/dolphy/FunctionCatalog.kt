@@ -52,7 +52,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
     val scooterTitle = stringResource(R.string.scooter_hack_title)
     val scooterDesc = stringResource(R.string.scooter_hack_card_desc)
     val nrfDesc = stringResource(R.string.nrf_scanner_description)
-    val chatDesc = stringResource(R.string.other_dolphy_chat_desc)
+    val chatDesc = stringResource(R.string.other_deadcow_chat_desc)
     val hidTitle = stringResource(R.string.other_hid)
     val hidDesc = stringResource(R.string.other_hid_desc)
 
@@ -95,7 +95,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Default.BluetoothAudio, audioScanTitle, audioScanDesc, "other/audio_scanner", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.ElectricScooter, scooterTitle, scooterDesc, "other/scooter_hack", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Bluetooth, "NRF Scanner", nrfDesc, "other/nrf_scanner", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.Chat, "Deadcow Chat", chatDesc, "other/dolphy_chat_global", OtherSections.BLUETOOTH),
+            FunctionDestination(Icons.Default.Chat, "Deadcow Chat", chatDesc, "other/deadcow_chat_global", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Keyboard, hidTitle, hidDesc, "hid", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.BluetoothDisabled, "Bluetooth Jammer", "L2CAP flood attack", "other/bluetooth_jammer", OtherSections.BLUETOOTH),
         ) + plugins(OtherSections.BLUETOOTH))

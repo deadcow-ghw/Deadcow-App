@@ -1174,10 +1174,10 @@ fun MainScaffold(
                 com.droid.dolphy.nfc.ui.NfcTrollsScreen(screenNavController)
             }
 
-            composable("other/dolphy_chat") {
+            composable("other/deadcow_chat") {
                 com.droid.dolphy.chat.GlobalChatScreen(screenNavController)
             }
-            composable("other/dolphy_chat_global") {
+            composable("other/deadcow_chat_global") {
                 com.droid.dolphy.chat.GlobalChatScreen(screenNavController)
             }
             composable("ir_tv_home") { IRTvHome(screenNavController) }

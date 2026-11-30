@@ -49,7 +49,7 @@ object GlobalChatData {
 @SuppressLint("MissingPermission")
 class DolphyChatManager(context: Context) : AutoCloseable {
     private val app = context.applicationContext
-    private val prefs = app.getSharedPreferences("dolphy_chat_prefs", Context.MODE_PRIVATE)
+    private val prefs = app.getSharedPreferences("deadcow_chat_prefs", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
     private val bluetooth = app.getSystemService(BluetoothManager::class.java)
     private val adapter get() = bluetooth?.adapter

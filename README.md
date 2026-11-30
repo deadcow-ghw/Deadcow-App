@@ -10,10 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/deadcow-ghw/Deadcow-App/releases"><img src="https://img.shields.io/badge/Version-v1.30--b60-orange.svg" alt="Version"></a>
+  <a href="https://github.com/deadcow-ghw/Deadcow-App/releases"><img src="https://img.shields.io/badge/Version-v1.31--b61-orange.svg" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License"></a>
   <a href="https://deadcow-ghw.github.io/Deadcow-App/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-green.svg" alt="Docs"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Langues-Français%20%7C%20English%20%7C%20Русский-purple.svg" alt="Languages"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Langues-Fran%C3%A7ais%20%7C%20English%20%7C%20Русский-purple.svg" alt="Languages"></a>
+  <a href="https://github.com/deadcow-ghw/Deadcow-App/releases/latest"><img src="https://img.shields.io/badge/APK-Release-brightgreen.svg?style=for-the-badge" alt="APK Release"></a>
 </p>
 
 ---
@@ -25,6 +26,14 @@
 Ce fork est dédié :
 * **À l'esprit et à l'héritage de la cDc (Cult of the Dead Cow)** : pionniers du hacktivisme, de la recherche en vulnérabilités et de la libération technologique.
 * **Au groupe Deadcow** : pour leurs expérimentations, leurs outils et leurs besoins d'audit de proximité sur le terrain.
+
+### 🔄 Détachement vis-à-vis de l'application Dolphy
+
+Ce projet est un **fork indépendant** de l'application Dolphy. Nous opérons un **détachement progressif et légal** :
+* Toutes les références à la marque "Dolphy" sont remplacées par "Deadcow" dans le code source, l'interface utilisateur et les chaînes de caractères.
+* Le nom de package, les IDs de ressources, les routes de navigation et les strings ont été renommés pour affirmer l'identité propre de Deadcow.
+* Aucun code propriétaire de Dolphy n'est utilisé sans autorisation : ce projet est distribué sous licence **GPLv3** et respecte les droits d'auteur des contributeurs originaux.
+* L'objectif est de construire une suite d'outils autonome, 100 % sous le contrôle de la communauté Deadcow, indépendante de tout tiers.
 
 ---
 
@@ -67,6 +76,40 @@ Deadcow applique plusieurs durcissements de sécurité :
 
 ---
 
+## 🚀 Téléchargement & Installation
+
+### 📱 APK Release (Recommandé)
+
+Téléchargez la dernière version prête à installer directement depuis les [Releases GitHub](https://github.com/deadcow-ghw/Deadcow-App/releases/latest) :
+
+1. Ouvrez [https://github.com/deadcow-ghw/Deadcow-App/releases/latest](https://github.com/deadcow-ghw/Deadcow-App/releases/latest)
+2. Téléchargez le fichier `Deadcow-release.apk`
+3. Sur votre téléphone Android : ouvrez le fichier téléchargé et installez (activez "Installer des applications inconnues" si demandé)
+4. Lancez Deadcow depuis votre lanceur d'applications
+
+> ⚠️ L'application demande des permissions Bluetooth, Wi-Fi, NFC et caméra pour ses fonctionnalités de pentest. Elle ne collecte **aucune donnée personnelle** et ne communique avec aucun serveur externe (sauf pour les mises à jour via GitHub).
+
+### 🖥️ Exécuter sur Linux (Waydroid)
+
+Vous pouvez tester Deadcow sur Linux sans téléphone :
+
+```bash
+# 1. Installez Waydroid
+sudo pacman -S waydroid   # Arch / Manjaro / Omarchy
+sudo apt install waydroid  # Debian / Ubuntu
+
+# 2. Initialisez Waydroid (première fois seulement)
+sudo waydroid init
+
+# 3. Installez l'APK
+waydroid app install Deadcow-release.apk
+
+# 4. Lancez
+waydroid app launch com.droid.deadcow
+```
+
+---
+
 ## 🛠️ Compilation & Utilisation (Linux & Android)
 
 ### 🐧 1. Compiler l'APK sur Linux
@@ -105,12 +148,15 @@ Pour compiler l'APK Deadcow directement sur votre machine Linux :
      `app/build/outputs/apk/debug/app-debug.apk`
    * **Pour un APK Release optimisé** :
      ```bash
+     # Les mots de passe ne doivent JAMAIS être écrits en dur dans le code.
+     # Fournissez-les via variables d'environnement ou fichier keystore.properties :
      export DEADCOW_STORE_PASSWORD="votre_mot_de_passe_keystore"
-export DEADCOW_KEY_PASSWORD="votre_mot_de_passe_cle"
-./gradlew assembleRelease
+     export DEADCOW_KEY_PASSWORD="votre_mot_de_passe_cle"
+     ./gradlew assembleRelease
      ```
      L'APK généré sera situé dans :  
      `app/build/outputs/apk/release/app-release.apk`
+     > ⚠️ Le fichier `deadcow-release.jks` n'est pas dans le dépôt. Générez votre propre keystore localement (il est gitignoré).
 
 ---
 
@@ -169,6 +215,23 @@ Si vous ne souhaitez pas installer les outils Android SDK sur votre machine :
 
 Téléchargez la dernière version stable prête à installer :  
 👉 **[Dernière Release Deadcow](../../releases/latest)**
+
+---
+
+## 🤝 Contribuer à Deadcow
+
+Deadcow est un projet open-source communautaire. Toute contribution est la bienvenue :
+
+* **🐛 Signaler un bug** : Ouvrez une issue sur GitHub avec votre version Android, votre modèle de téléphone et les étapes de reproduction.
+* **💡 Proposer une fonctionnalité** : Ouvrez une discussion pour suggérer un nouvel outil (IR, Bluetooth, NFC, Wi-Fi, plugins Python...).
+* **🔧 Soumettre un code** : Forkez le dépôt, créez une branche `feature/votre-fonctionnalité`, et ouvrez une pull request.
+* **📖 Améliorer la documentation** : Corrigez des fautes, traduisez ou ajoutez des tutoriels dans le dossier `docs/`.
+
+### Convention de nommage
+Ce projet a été détaché de l'application Dolphy. Merci d'utiliser **Deadcow** (et non "Dolphy") dans :
+* Les noms de branches et de commits
+* Les titres d'issues et de pull requests
+* La documentation et les commentaires de code
 
 ---
 

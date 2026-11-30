@@ -851,7 +851,7 @@ fun AudioDeviceRow(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.audio_dolphy_pair),
+                                        text = stringResource(R.string.audio_deadcow_pair),
                                         color = Color.White,
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,

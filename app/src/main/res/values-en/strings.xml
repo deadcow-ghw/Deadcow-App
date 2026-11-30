@@ -298,7 +298,7 @@
     <string name="hid_blueducky_info_title">BlueDucky</string>
     <string name="hid_blueducky_info_body">Performs a quiet connection to devices via the Blue Ducky vulnerability (CVE-2023-45866) — HID without PIN or pairing confirmation dialogs.\n\nWorks against vulnerable targets:\n• Android 4.2.2 – Android 13 (before 2023/2024 Bluetooth security patches)\n• Unpatched Linux BlueZ stacks\n• Some early iOS/macOS revisions\n\nOn Android 14+ and freshly patched OEMs the host may still require confirmation or reject unauthenticated HID. \"Connect\" is the normal path with dialogs; \"Quiet connect\" uses silent Just Works + auto-confirm pairing.</string>
     <string name="audio_whisper_pair">WhisperPair</string>
-    <string name="audio_dolphy_pair">DeadcowPair</string>
+    <string name="audio_deadcow_pair">DeadcowPair</string>
     <string name="audio_hijack_starting">Starting hijack…</string>
     <string name="audio_hijack_ok">Hijack: %1$s</string>
     <string name="audio_hijack_fail">Hijack failed: %1$s</string>
@@ -650,7 +650,7 @@
     <string name="hid_paired">Paired</string>
     <string name="hid_device_lower">device</string>
     <string name="onboarding_welcome">Welcome</string>
-    <string name="onboarding_in_dolphy">to Deadcow!</string>
+    <string name="onboarding_in_deadcow">to Deadcow!</string>
     <string name="onboarding_tagline">Universal remote\ncontrol</string>
     <string name="onboarding_next">Next</string>
     <string name="privacy_setup_title">Privacy</string>
@@ -965,7 +965,7 @@
     <string name="smarttv_cast_card_description">Stream video to TV via Chromecast, DIAL, DLNA and UPnP</string>
 
     
-    <string name="other_dolphy_chat_desc">BLE chat with other Deadcow users</string>
+    <string name="other_deadcow_chat_desc">BLE chat with other Deadcow users</string>
 
     
     <string name="wifi_brute_force_passwords">Passwords for Brute-Force</string>

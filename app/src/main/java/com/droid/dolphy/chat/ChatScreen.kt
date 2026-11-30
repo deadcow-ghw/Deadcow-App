@@ -169,7 +169,7 @@ private fun ChatContent(navController: NavController) {
             ),
         ) },
         confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = {
-            context.getSharedPreferences("dolphy_chat_prefs", 0).edit().putString("user_name", name.trim()).apply()
+            context.getSharedPreferences("deadcow_chat_prefs", 0).edit().putString("user_name", name.trim()).apply()
             manager.close()
             generation++
             showName = false
