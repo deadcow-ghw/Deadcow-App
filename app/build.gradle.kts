@@ -21,8 +21,8 @@ android {
         applicationId = "com.droid.deadcow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 60
-        versionName = "1.30"
+        versionCode = 61
+        versionName = "1.31"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -38,8 +38,8 @@ android {
 
     signingConfigs {
         create("release") {
-            val ksFile = file("deadcow-release.jks")
-            val propsFile = file("keystore.properties")
+            val ksFile = rootProject.file("deadcow-release.jks")
+            val propsFile = rootProject.file("keystore.properties")
             // Lecture simple du fichier properties (gitignoré) — jamais de secrets en dur dans le code.
             var storePass = ""
             var keyPass = ""
