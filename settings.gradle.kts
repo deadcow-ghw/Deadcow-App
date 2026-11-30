@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Dolphy"
+rootProject.name = "Deadcow-app"
 include(":app")
  

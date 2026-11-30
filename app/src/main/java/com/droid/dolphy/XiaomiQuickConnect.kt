@@ -2,6 +2,7 @@ package com.droid.dolphy
 
 import android.bluetooth.le.AdvertiseData
 import android.os.ParcelUuid
+import com.droid.dolphy.Helper
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

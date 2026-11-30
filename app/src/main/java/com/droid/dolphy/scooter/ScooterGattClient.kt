@@ -48,6 +48,9 @@ class ScooterGattClient(
         }
     }
 
+    /** Validate battery percentage to avoid false readings from noise */
+    private fun isValidBattery(percent: Int): Boolean = percent in 0..100
+
     fun connect() {
         if (isClosed.get()) return
         isDisconnecting = false
@@ -276,6 +279,7 @@ class ScooterGattClient(
 
             // Configuration de la notification / télémétrie de retour
             val n = notifyChar
+            val notificationEnabled = AtomicBoolean(false)
             if (n != null) {
                 try {
                     g.setCharacteristicNotification(n, true)
@@ -286,7 +290,7 @@ class ScooterGattClient(
                         } else {
                             BluetoothGattDescriptor.ENABLE_INDICATION_VALUE
                         }
-                        val ok = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        val writeOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             g.writeDescriptor(cccd, descriptorValue) == android.bluetooth.BluetoothStatusCodes.SUCCESS
                         } else {
                             @Suppress("DEPRECATION")
@@ -294,22 +298,32 @@ class ScooterGattClient(
                             @Suppress("DEPRECATION")
                             g.writeDescriptor(cccd)
                         }
-                        if (!ok) {
+                        if (writeOk) {
+                            notificationEnabled.set(true)
+                        } else {
+                            notifyListener { it.onError("Échec activation notifications BLE") }
                             markReadyAndConnected()
                         }
                     } else {
+                        // No CCCD - some devices work without it
+                        notificationEnabled.set(true)
                         markReadyAndConnected()
                     }
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    notifyListener { it.onError("Erreur notifications: ${e.message}") }
                     markReadyAndConnected()
                 }
             } else {
                 markReadyAndConnected()
             }
 
-            // Timeout de sécurité : marquer prêt après 1,2s quoi qu'il arrive
-            readyTimeoutRunnable = Runnable { markReadyAndConnected() }
-            main.postDelayed(readyTimeoutRunnable!!, 1200)
+            // Timeout de sécurité : marquer prêt après 1,5s si notifications non confirmées
+            readyTimeoutRunnable = Runnable {
+                if (!notificationEnabled.get() && !isClosed.get()) {
+                    markReadyAndConnected()
+                }
+            }
+            main.postDelayed(readyTimeoutRunnable!!, 1500)
         }
 
         override fun onDescriptorWrite(
@@ -318,7 +332,13 @@ class ScooterGattClient(
             status: Int,
         ) {
             cancelReadyTimeout()
-            markReadyAndConnected()
+            // Status 0 = SUCCESS
+            if (status == BluetoothGatt.GATT_SUCCESS) {
+                markReadyAndConnected()
+            } else {
+                notifyListener { it.onError("Échec écriture descripteur (status=$status)") }
+                markReadyAndConnected()
+            }
         }
 
         @Deprecated("Deprecated in Java")
@@ -369,12 +389,23 @@ class ScooterGattClient(
                 // Ninebot UART header 0x55 0xAA ou 0x5A 0xA5
                 if ((b0 == 0x55 && b1 == 0xAA) || (b0 == 0x5A && b1 == 0xA5)) {
                     val len = chunk[i + 2].toInt() and 0xFF
-                    if (i + 5 < chunk.size) {
-                        val cmd = chunk[i + 5].toInt() and 0xFF
-                        if ((cmd == 0x1A || cmd == 0x31) && i + 6 < chunk.size) {
-                            val battery = chunk[i + 6].toInt() and 0xFF
-                            if (battery in 0..100) {
-                                notifyListener { it.onBattery(battery) }
+                    // Validate length doesn't exceed packet
+                    if (len > 0 && len <= 128 && i + 3 + len <= chunk.size) {
+                        if (i + 5 < chunk.size) {
+                            val cmd = chunk[i + 5].toInt() and 0xFF
+                            // Status response (0x1A) or BMS response (0x31)
+                            if ((cmd == 0x1A || cmd == 0x31) && i + 6 < chunk.size) {
+                                val battery = chunk[i + 6].toInt() and 0xFF
+                                if (isValidBattery(battery)) {
+                                    notifyListener { it.onBattery(battery) }
+                                }
+                            }
+                            // Some Xiaomi models report battery at different offsets
+                            else if (cmd == 0x02 && i + 7 < chunk.size) { // Xiaomi status
+                                val battery = chunk[i + 7].toInt() and 0xFF
+                                if (isValidBattery(battery)) {
+                                    notifyListener { it.onBattery(battery) }
+                                }
                             }
                         }
                     }

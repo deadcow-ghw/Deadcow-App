@@ -139,7 +139,7 @@ jobs:
             "versionCode": ${VER_CODE},
             "versionName": "${VER_NAME}",
             "tagName": "${TAG_NAME}",
-            "apkUrl": "https://github.com/zitk9/Deadcow-App/releases/download/${TAG_NAME}/Deadcow-release.apk"
+            "apkUrl": "https://github.com/deadcow-ghw/Deadcow-App/releases/download/${TAG_NAME}/Deadcow-release.apk"
           }
           EOF
           cat version.json

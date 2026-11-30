@@ -39,11 +39,36 @@ android {
     signingConfigs {
         create("release") {
             val ksFile = file("deadcow-release.jks")
+            val propsFile = file("keystore.properties")
+            // Lecture simple du fichier properties (gitignoré) — jamais de secrets en dur dans le code.
+            var storePass = ""
+            var keyPass = ""
+            if (propsFile.exists()) {
+                propsFile.readText().lines().forEach { line ->
+                    val trimmed = line.trim()
+                    if (trimmed.isNotEmpty() && !trimmed.startsWith("#")) {
+                        val eq = trimmed.indexOf('=')
+                        if (eq > 0) {
+                            val k = trimmed.substring(0, eq).trim()
+                            val v = trimmed.substring(eq + 1).trim()
+                            when (k) {
+                                "storePassword" -> storePass = v
+                                "keyPassword" -> keyPass = v
+                            }
+                        }
+                    }
+                }
+            }
+            val envStorePass = System.getenv("DEADCOW_STORE_PASSWORD")
+            val envKeyPass = System.getenv("DEADCOW_KEY_PASSWORD")
+            if (envStorePass.isNotEmpty()) storePass = envStorePass
+            if (envKeyPass.isNotEmpty()) keyPass = envKeyPass
+
             if (ksFile.exists()) {
                 storeFile = ksFile
-                storePassword = "deadcow"
+                storePassword = storePass
                 keyAlias = "deadcow"
-                keyPassword = "deadcow"
+                keyPassword = keyPass
             } else {
                 val debugConfig = signingConfigs.getByName("debug")
                 storeFile = debugConfig.storeFile

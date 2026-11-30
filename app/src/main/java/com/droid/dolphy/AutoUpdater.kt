@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -53,9 +54,9 @@ sealed class AutoUpdateState {
 
 object AutoUpdater {
     private const val TAG = "DeadcowAutoUpdater"
-    private const val GITHUB_RELEASES_API = "https://api.github.com/repos/zitk9/Deadcow-App/releases"
-    private const val VERSION_JSON_GHPAGES = "https://zitk9.github.io/Deadcow-App/version.json"
-    private const val BUILD_GRADLE_RAW = "https://raw.githubusercontent.com/zitk9/Deadcow-App/main/app/build.gradle.kts"
+    private const val GITHUB_RELEASES_API = "https://api.github.com/repos/deadcow-ghw/Deadcow-App/releases"
+    private const val VERSION_JSON_GHPAGES = "https://deadcow-ghw.github.io/Deadcow-App/version.json"
+    private const val BUILD_GRADLE_RAW = "https://raw.githubusercontent.com/deadcow-ghw/Deadcow-App/main/app/build.gradle.kts"
     private const val PREFS_NAME = "DeadcowUpdaterPrefs"
     private const val KEY_AUTO_UPDATE_ENABLED = "auto_update_enabled"
     private const val KEY_DISMISSED_VERSION_CODE = "dismissed_version_code"
@@ -327,9 +328,9 @@ object AutoUpdater {
                     val asset = assets.getJSONObject(j)
                     val name = asset.optString("name", "")
                     val url = asset.optString("browser_download_url", "")
-                    if (name.endsWith(".apk", ignoreCase = true) && url.isNotBlank()) {
+                    if (name.endsWith(".apk", ignoreCase = true) && isHttpsUrl(url)) {
                         apkUrl = url
-                    } else if (name == "version.json" && url.isNotBlank()) {
+                    } else if (name == "version.json" && isHttpsUrl(url)) {
                         versionJsonUrl = url
                     }
                 }
@@ -375,7 +376,7 @@ object AutoUpdater {
         runCatching {
             val vJson = JSONObject(httpGetText(VERSION_JSON_GHPAGES))
             val apkUrl = vJson.optString("apkUrl", "")
-            if (apkUrl.isNotBlank()) {
+            if (isHttpsUrl(apkUrl)) {
                 return DeadcowReleaseInfo(
                     versionCode = vJson.optLong("versionCode", 0L),
                     versionName = vJson.optString("versionName", "1.2"),
@@ -417,6 +418,7 @@ object AutoUpdater {
         var currentUrl = urlString
         var redirects = 0
         while (redirects < 5) {
+            require(isHttpsUrl(currentUrl)) { "Updater URLs must use HTTPS" }
             val conn = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10_000
                 readTimeout = 15_000
@@ -429,6 +431,7 @@ object AutoUpdater {
             if (code in 300..399) {
                 val loc = conn.getHeaderField("Location") ?: break
                 conn.disconnect()
+                require(isHttpsUrl(loc)) { "Updater redirects must use HTTPS" }
                 currentUrl = loc
                 redirects++
                 continue
@@ -439,6 +442,7 @@ object AutoUpdater {
     }
 
     private fun downloadApk(context: Context, release: DeadcowReleaseInfo): File? {
+        require(isHttpsUrl(release.apkUrl)) { "APK download URL must use HTTPS" }
         val updateDir = File(context.cacheDir, "updates").apply { mkdirs() }
         val targetFile = File(updateDir, "Deadcow-v${release.versionName}-b${release.versionCode}.apk")
         if (targetFile.exists()) targetFile.delete()
@@ -448,6 +452,7 @@ object AutoUpdater {
             var redirects = 0
             var conn: HttpURLConnection? = null
             while (redirects < 6) {
+                require(isHttpsUrl(currentUrl)) { "APK redirects must use HTTPS" }
                 val c = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 25_000
                     readTimeout = 60_000
@@ -459,6 +464,7 @@ object AutoUpdater {
                 if (code in 300..399) {
                     val loc = c.getHeaderField("Location") ?: break
                     c.disconnect()
+                    require(isHttpsUrl(loc)) { "APK redirects must use HTTPS" }
                     currentUrl = loc
                     redirects++
                     continue
@@ -499,11 +505,69 @@ object AutoUpdater {
                 }
             }
             activeConn.disconnect()
+            // Verify APK signature matches our release key
+            if (!verifyApkSignature(context, targetFile)) {
+                Log.e(TAG, "APK signature verification failed!")
+                targetFile.delete()
+                return null
+            }
             targetFile
         }.onFailure {
             Log.e(TAG, "Failed to download APK", it)
         }.getOrNull()
     }
+
+    /**
+     * Verify that the downloaded APK is signed with the same certificate as the current app.
+     * This prevents man-in-the-middle attacks during update download.
+     */
+    private fun verifyApkSignature(context: Context, apkFile: File): Boolean {
+        return try {
+            val signatureFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                PackageManager.GET_SIGNING_CERTIFICATES
+            } else {
+                @Suppress("DEPRECATION")
+                PackageManager.GET_SIGNATURES
+            }
+            val currentPkgInfo =
+                context.packageManager.getPackageInfo(context.packageName, signatureFlag)
+            val apkPkgInfo =
+                context.packageManager.getPackageArchiveInfo(apkFile.absolutePath, signatureFlag)
+            if (apkPkgInfo == null) {
+                Log.e(TAG, "Failed to parse APK for signature verification")
+                return false
+            }
+
+            val currentCerts = signerCertificates(currentPkgInfo)
+            val apkCerts = signerCertificates(apkPkgInfo)
+            if (currentCerts.isNullOrEmpty() || apkCerts.isNullOrEmpty()) {
+                Log.e(TAG, "Unable to verify APK signing certificates")
+                return false
+            }
+
+            val matches = currentCerts == apkCerts
+            Log.i(TAG, "APK signature verification: ${if (matches) "PASSED" else "FAILED"}")
+            matches
+        } catch (e: Exception) {
+            Log.e(TAG, "APK signature verification error", e)
+            false // Fail closed on verification error
+        }
+    }
+
+    private fun signerCertificates(packageInfo: PackageInfo): Set<String>? {
+        val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            packageInfo.signingInfo?.apkContentsSigners
+        } else {
+            @Suppress("DEPRECATION")
+            packageInfo.signatures
+        }
+        return signatures?.takeIf { it.isNotEmpty() }?.map { it.toCharsString() }?.toSet()
+    }
+
+    private fun isHttpsUrl(value: String): Boolean = runCatching {
+        val url = URL(value)
+        url.protocol.equals("https", ignoreCase = true) && url.host.isNotBlank()
+    }.getOrDefault(false)
 
     private fun trySilentInstall(context: Context, apkFile: File): Boolean {
         val remoteTmpPath = "/data/local/tmp/deadcow_auto_update.apk"

@@ -169,13 +169,14 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
 
-        var clientRef: ScooterGattClient? = null
-        val client = ScooterGattClient(
+        lateinit var client: ScooterGattClient
+        client = ScooterGattClient(
             context = context.applicationContext,
             device = remote,
             listener = object : ScooterGattClient.Listener {
                 override fun onConnected() {
-                    if (gattClient !== clientRef) return
+                    // Verify this is still the active client
+                    if (gattClient !== client) return
                     _connectedAddress.value = scooter.address
                     updateDevice(scooter.address) {
                         it.copy(
@@ -191,12 +192,12 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
                 }
 
                 override fun onDisconnected(reason: String?) {
-                    if (gattClient === clientRef) {
-                        if (_connectedAddress.value == scooter.address) {
-                            _connectedAddress.value = null
-                        }
-                        gattClient = null
+                    // Verify this is still the active client
+                    if (gattClient !== client) return
+                    if (_connectedAddress.value == scooter.address) {
+                        _connectedAddress.value = null
                     }
+                    gattClient = null
                     updateDevice(scooter.address) {
                         it.copy(
                             isConnecting = false,
@@ -207,26 +208,25 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
                 }
 
                 override fun onBattery(percent: Int) {
-                    if (gattClient !== clientRef) return
+                    if (gattClient !== client) return
                     updateDevice(scooter.address) { it.copy(batteryPercent = percent) }
                 }
 
                 override fun onCommandResult(ok: Boolean, label: String) {
-                    if (gattClient !== clientRef) return
+                    if (gattClient !== client) return
                     updateDevice(scooter.address) {
                         it.copy(statusMessage = if (ok) "$label ✓" else "$label : échec")
                     }
                 }
 
                 override fun onError(message: String) {
-                    if (gattClient !== clientRef) return
+                    if (gattClient !== client) return
                     updateDevice(scooter.address) {
                         it.copy(isConnecting = false, statusMessage = message)
                     }
                 }
             },
         )
-        clientRef = client
         gattClient = client
         client.connect()
     }
