@@ -162,7 +162,7 @@
     <string name="hid_blueducky_info_title">BlueDucky</string>
     <string name="hid_blueducky_info_body">Выполняет тихое подключение к устройствам через уязвимость Blue Ducky (CVE-2023-45866) — HID-соединение без окон PIN-кода и подтверждения pairing.\n\nРаботает на уязвимых целях:\n• Android 4.2.2 – Android 13 (до патчей Bluetooth security bulletins 2023/2024)\n• Linux BlueZ (непропатченные стеки)\n• Часть iOS/macOS в ранних ревизиях\n\nНа Android 14+ и свежих OEM-патчах хост может требовать подтверждение или отклонять unauthenticated HID. «Подключить» — обычный путь с диалогами; «Тихо подключиться» — silent Just Works + auto-confirm pairing.</string>
     <string name="audio_whisper_pair">WhisperPair</string>
-    <string name="audio_dolphy_pair">DeadcowPair</string>
+    <string name="audio_deadcow_pair">DeadcowPair</string>
     <string name="audio_hijack_starting">Запуск перехвата…</string>
     <string name="audio_hijack_ok">Перехват: %1$s</string>
     <string name="audio_hijack_fail">Перехват не удался: %1$s</string>
@@ -487,7 +487,7 @@
     <string name="nfc_write_type_wifi_desc">Подключение по SSID и паролю (текстовая запись)</string>
     <string name="nfc_yes">Да</string>
     <string name="ok">OK</string>
-    <string name="onboarding_in_dolphy">в Deadcow!</string>
+    <string name="onboarding_in_deadcow">в Deadcow!</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_tagline">Универсальный пульт\nдистанционного управления</string>
     <string name="onboarding_welcome">Добро пожаловать</string>
@@ -951,7 +951,7 @@
     <string name="qr_link_or_text">Ссылка или текст</string>
 
     
-    <string name="other_dolphy_chat_desc">Чат по BLE с другими пользователями Deadcow</string>
+    <string name="other_deadcow_chat_desc">Чат по BLE с другими пользователями Deadcow</string>
 
     
     <string name="wifi_brute_force_passwords">Пароли для Brute-Force</string>
@@ -1026,17 +1026,17 @@
 
         <string name="plugin_manager_title">Плагины</string>
     <string name="plugin_manager_card_title">Python-плагины Deadcow</string>
-    <string name="plugin_manager_card_body">Один текстовый файл .dolphyplugin: собственные экраны, Bluetooth, Wi-Fi, NFC, IR, USB, Root, Shizuku, Shell и прямой доступ к Android API.</string>
+    <string name="plugin_manager_card_body">Один текстовый файл .deadcowplugin: собственные экраны, Bluetooth, Wi-Fi, NFC, IR, USB, Root, Shizuku, Shell и прямой доступ к Android API.</string>
     <string name="plugin_manager_pick_file">Выбрать файл</string>
     <string name="plugin_manager_about">Подробнее</string>
     <string name="plugin_manager_installed">Установленные</string>
-    <string name="plugin_manager_empty">Пока нет плагинов. Выберите файл .dolphyplugin выше.</string>
+    <string name="plugin_manager_empty">Пока нет плагинов. Выберите файл .deadcowplugin выше.</string>
     <string name="plugin_manager_installed_toast">Плагин %1$s установлен</string>
     <string name="plugin_manager_installed_msg">Установлен: %1$s</string>
     <string name="plugin_manager_error">Ошибка: %1$s</string>
     <string name="plugin_about_title">О плагинах</string>
     <string name="plugin_about_guide_title">Руководство автора</string>
-    <string name="plugin_about_guide_body">Плагин — один текстовый Python-файл .dolphyplugin. Импорт: Настройки → Общие → Плагины → Выбрать файл.\n\nПлагин может создавать экраны Material 3 Expressive, добавлять модули, работать с Bluetooth, Wi-Fi, NFC, IR, USB, файлами, сетью, Root, Shizuku и Shell, импортировать Java-классы Android и обращаться к внутренним API Deadcow.</string>
+    <string name="plugin_about_guide_body">Плагин — один текстовый Python-файл .deadcowplugin. Импорт: Настройки → Общие → Плагины → Выбрать файл.\n\nПлагин может создавать экраны Material 3 Expressive, добавлять модули, работать с Bluetooth, Wi-Fi, NFC, IR, USB, файлами, сетью, Root, Shizuku и Shell, импортировать Java-классы Android и обращаться к внутренним API Deadcow.</string>
     <string name="plugin_preview_title">Плагин Deadcow</string>
     <string name="plugin_preview_install">Установить</string>
     <string name="plugin_preview_update">Обновить</string>
@@ -1067,7 +1067,7 @@
     <string name="plugin_delete">Удалить</string>
     <string name="plugin_empty_center">У вас пока нет установленных плагинов</string>
     <string name="plugin_host_title">Плагин</string>
-    <string name="plugin_host_not_installed">Плагин «%1$s» не установлен.\nИмпортируйте .dolphyplugin через Управление плагинами.</string>
+    <string name="plugin_host_not_installed">Плагин «%1$s» не установлен.\nИмпортируйте .deadcowplugin через Управление плагинами.</string>
     <string name="plugin_host_empty_screen">Пустой экран</string>
     <string name="plugin_settings_title">Настройки плагинов</string>
     <string name="plugin_security_section">БЕЗОПАСНОСТЬ</string>
@@ -1125,4 +1125,11 @@
     <string name="other_ble_spam_desc">Спам запросами сопряжения Apple, Android, Windows, Samsung</string>
     <string name="other_bond_spam_desc">Запрос сопряжения Bluetooth Classic (Bond flood)</string>
     <string name="ble_swift_pair_windows">Swift Pair на Windows</string>
+
+    <!-- Android Crash -->
+    <string name="android_crash_title">Android Crash</string>
+    <string name="android_crash_desc">Запустить сбой Android (тестирование устойчивости / эксплуатация)</string>
+    <string name="android_crash_soft">Мягкий краш</string>
+    <string name="android_crash_hard">Жесткий краш</string>
+    <string name="android_crash_injected">Сбой инжектирован</string>
 </resources>

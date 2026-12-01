@@ -79,7 +79,7 @@
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <application
-        android:name=".DolphyApplication"
+        android:name=".DeadcowApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -89,14 +89,14 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:extractNativeLibs="true"
-        android:theme="@style/Theme.Dolphy"
+        android:theme="@style/Theme.Deadcow"
         tools:replace="android:extractNativeLibs">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Dolphy.Splash">
+            android:theme="@style/Theme.Deadcow.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -156,7 +156,7 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/octet-stream" />
-                <data android:pathPattern=".*\\.dolphyplugin" />
+                <data android:pathPattern=".*\\.deadcowplugin" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -164,7 +164,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:mimeType="application/x-dolphy-plugin" />
+                <data android:mimeType="application/x-Deadcow-plugin" />
             </intent-filter>
         </activity>
         
@@ -173,7 +173,7 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:label="Clavier HID"
-            android:theme="@style/Theme.Dolphy" />
+            android:theme="@style/Theme.Deadcow" />
 
         <service
             android:name=".nfc.NfcType4HostApduService"
@@ -211,11 +211,11 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_IOS" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_WINDOWS" />
-                <action android:name="com.droid.dolphy.action.BLE_STOP_ALL" />
+                <action android:name="com.droid.Deadcow.action.TOGGLE_IOS" />
+                <action android:name="com.droid.Deadcow.action.TOGGLE_SAMSUNG" />
+                <action android:name="com.droid.Deadcow.action.TOGGLE_ANDROID" />
+                <action android:name="com.droid.Deadcow.action.TOGGLE_WINDOWS" />
+                <action android:name="com.droid.Deadcow.action.BLE_STOP_ALL" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -227,16 +227,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_UP" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_DOWN" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_LEFT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_RIGHT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_OK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BACK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_IOS" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_WINDOWS" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_UP" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_DOWN" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_LEFT" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_RIGHT" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_OK" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_BACK" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_BLE_IOS" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_BLE_ANDROID" />
+                <action android:name="com.droid.Deadcow.action.FLIPPER_WIDGET_BLE_WINDOWS" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

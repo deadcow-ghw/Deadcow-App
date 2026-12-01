@@ -1,6 +1,10 @@
 import java.net.URI
 import java.io.InputStream
 import java.io.OutputStream
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.tasks.TaskAction
+import java.io.File
 
 plugins {
     alias(libs.plugins.android.application)
@@ -14,15 +18,15 @@ plugins {
 
 
 android {
-    namespace = "com.droid.dolphy"
+    namespace = "com.droid.Deadcow"
     compileSdk = 36
 
     defaultConfig {
         applicationId = "com.droid.deadcow"
         minSdk = 26
         targetSdk = 36
-        versionCode = 50
-        versionName = "1.22"
+        versionCode = 51
+        versionName = "2.20"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -211,4 +215,23 @@ val syncFlipperIrAssets = tasks.register<Copy>("syncFlipperIrAssets") {
 tasks.named("preBuild") {
     dependsOn(syncFlipperIrAssets)
 
+}
+
+// Copie l'APK Release signée à la racine du projet après le build
+abstract class CopyApkToRootTask : DefaultTask() {
+    @TaskAction
+    fun copy() {
+        val src = project.file("build/outputs/apk/release/app-release.apk")
+        val dst = File(project.rootDir, "Deadcow-v2.20.apk")
+        if (!src.exists()) {
+            throw GradleException("APK Release introuvable : ${src.absolutePath}")
+        }
+        dst.writeBytes(src.readBytes())
+    }
+}
+
+tasks.register<CopyApkToRootTask>("copyApkToRoot") {
+    group = "build"
+    description = "Copie l'APK Release signée vers /Deadcow-v2.20.apk a la racine du projet"
+    dependsOn("assembleRelease")
 }

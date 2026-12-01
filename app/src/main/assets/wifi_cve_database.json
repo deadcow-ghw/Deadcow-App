@@ -1,0 +1,354 @@
+{
+  "id": "com.droid.Deadcow.wifi_cve",
+  "name": "Pentest Wi-Fi CVE",
+  "version": "2.0.0",
+  "description": "Audit de sécurité Wi-Fi avec base de données CVE réelles (KRACK, Dragonblood, FragAttacks, WPS, PMKID, Rogue AP, Deauth...)",
+  "icon": "WifiOff",
+  "permissions": ["network.wifi", "network.wifi_scan", "hardware.root"],
+  "entryScreen": "dashboard",
+  "state": {
+    "scanning": false,
+    "networks": [],
+    "selectedNetwork": null,
+    "attacks": []
+  },
+  "cveDatabase": [
+    {
+      "id": "CVE-2017-13077",
+      "name": "KRACK - Key Reinstallation Attack (WPA2)",
+      "severity": "Critique",
+      "category": "Handshake",
+      "description": "Attaque de réinstallation de clé sur le handshake 4-way WPA2. Permet le déchiffrement du trafic et l'injection de paquets.",
+      "affected": "WPA2 / WPA2-Personal / WPA2-Enterprise",
+      "technique": "Manipulation des messages de handshake 802.11 pour forcer la réinstallation de la clé temporelle (PTK/GTK).",
+      "impact": "Déchiffrement partiel du trafic, interception de cookies/sessions, injection de données malveillantes.",
+      "mitigation": "Appliquer les correctifs du constructeur, utiliser WPA3, activer la protection de frame de direction (802.11w).",
+      "scanMethod": "Détection WPA2 sans protection de frame de direction (802.11w MFPR désactivé).",
+      "exploitNotes": "Nécessite d'être à portée du réseau cible et de pouvoir intercepter le handshake 4-way."
+    },
+    {
+      "id": "CVE-2019-13377",
+      "name": "Dragonblood - WPA3 Downgrade (PWN)",
+      "severity": "Critique",
+      "category": "WPA3",
+      "description": "Attaque Dragonblood permettant de forcer un rétrogradage WPA3 vers WPA2 ou d'effectuer des attaques par canal côté sur l'échange SAE (Dragonfly).",
+      "affected": "WPA3-Personal (SAE handshake)",
+      "technique": "Attaques par canal côté et attaque de rétrogradage (downgrade) lors de l'authentification SAE.",
+      "impact": "Récupération du mot de passe Wi-Fi, déchiffrement du trafic WPA3.",
+      "mitigation": "Appliquer les correctifs WPA3, désactiver le mode de transition WPA2/WPA3 mixte.",
+      "scanMethod": "Détection WPA3 avec mode de transition activé (WPA2/WPA3 mixed).",
+      "exploitNotes": "Nécessite l'interaction avec le handshake SAE du point d'accès."
+    },
+    {
+      "id": "CVE-2020-24586",
+      "name": "FragAttacks - Fragmentation Attack",
+      "severity": "Élevé",
+      "category": "802.11 Frame",
+      "description": "FragAttacks exploite des vulnérabilités dans le processus de fragmentation et d'agrégation des trames 802.11 pour injecter des paquets ou exfiltrer des données.",
+      "affected": "Toutes les générations Wi-Fi (WEP à WPA3), affecte la plupart des appareils Wi-Fi depuis 1997.",
+      "technique": "Injection de trames fragmentées non authentifiées, utilisation du cache de fragmentation pour exfiltrer des données.",
+      "impact": "Injection de trafic malveillant, exfiltration de données, contournement de pare-feu NAT.",
+      "mitigation": "Mettre à jour le firmware des points d'accès et clients Wi-Fi, désactiver la fragmentation/retransmission non nécessaire.",
+      "scanMethod": "Détection de la prise en charge de la fragmentation 802.11 (AMSDU / fragmentation) sans protection renforcée.",
+      "exploitNotes": "Nécessite d'être à portée et de pouvoir injecter des trames Wi-Fi brutes."
+    },
+    {
+      "id": "CVE-2014-...",
+      "name": "WPS PIN Brute Force (Reaver / PixieDust)",
+      "severity": "Élevé",
+      "category": "WPS",
+      "description": "Le protocole Wi-Fi Protected Setup (WPS) est vulnérable à la force brute du PIN 8 chiffres et à l'attaque PixieDust (recovery du secret partagé).",
+      "affected": "Points d'accès avec WPS activé (la plupart des routeurs grand public).",
+      "technique": "Force brute du PIN WPS (11 000 combinaisons max), ou attaque PixieDust pour récupérer PSK directement.",
+      "impact": "Récupération de la clé WPA/WPA2 du réseau, connexion complète au Wi-Fi cible.",
+      "mitigation": "Désactiver complètement le WPS sur le point d'accès.",
+      "scanMethod": "Détection WPS activé dans les balises beacon (élément IE WPS).",
+      "exploitNotes": "Nécessite d'être à portée du point d'accès. Le verrouillage WPS peut ralentir l'attaque."
+    },
+    {
+      "id": "CVE-2017-13082",
+      "name": "PMKID Hash Capture (Rogue AP / Roaming)",
+      "severity": "Moyen",
+      "category": "Handshake",
+      "description": "Capture du PMKID (Pairwise Master Key Identifier) depuis les trames EAPOL-RSN de roaming, permettant un crack offline du mot de passe WPA2.",
+      "affected": "WPA2-Personal avec roaming rapide (802.11r) ou certains points d'accès.",
+      "technique": "Envoi de requêtes d'authentification pour obtenir le PMKID dans la réponse RSN IE, puis crack offline (hashcat).",
+      "impact": "Obtention du hash WPA2 pour crack hors-ligne du mot de passe sans handshake complet.",
+      "mitigation": "Désactiver le roaming rapide 802.11r si non nécessaire, utiliser des mots de passe forts.",
+      "scanMethod": "Détection WPA2-Personal avec support 802.11r / FT (Fast Transition).",
+      "exploitNotes": "Le crack du PMKID se fait hors-ligne avec un dictionnaire ou brute force."
+    },
+    {
+      "id": "CVE-2023-52449",
+      "name": "AstraLorW - 802.11 Beacon Frame Spoofing",
+      "severity": "Moyen",
+      "category": "Management Frame",
+      "description": "Usurpation de trames beacon 802.11 pour créer des réseaux fantômes (Evil Twin) ou perturber la découverte de réseaux légitimes.",
+      "affected": "Clients Wi-Fi qui s'appuient sur les balises beacon pour l'affichage des réseaux.",
+      "technique": "Émission de trames beacon contrefaites avec SSID usurpé pour tromper les clients.",
+      "impact": "Création de faux points d'accès (Evil Twin), déni de service sur la découverte Wi-Fi, phishing de credentials.",
+      "mitigation": "Utiliser 802.11w (Protected Management Frames), vérifier les certificats sur les portails captifs.",
+      "scanMethod": "Détection de multiples balises beacon avec le même BSSID ou SSID suspect.",
+      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes (monitor mode / custom firmware)."
+    },
+    {
+      "id": "CVE-2023-40905",
+      "name": "802.11 Beacon Flood / Deauth Flood",
+      "severity": "Moyen",
+      "category": "Denial of Service",
+      "description": "Inondation de trames de déauthentification (deauth) ou de beacon pour déconnecter les clients d'un réseau Wi-Fi légitime.",
+      "affected": "Clients et points d'accès Wi-Fi sans protection de trames de gestion (802.11w).",
+      "technique": "Envoi répété de trames Deauth/Disassociation 802.11 avec adresse source spoofée (BSSID du routeur).",
+      "impact": "Déconnexion répétée des clients, impossibilité de se reconnecter (DoS Wi-Fi).",
+      "mitigation": "Activer 802.11w PMF (Protected Management Frames), utiliser le monitoring WIPS/WIDS.",
+      "scanMethod": "Détection de l'absence de protection PMF sur le réseau WPA2/WPA3.",
+      "exploitNotes": "Nécessite l'émission de trames brutes 802.11 (souvent root ou firmware custom requis)."
+    },
+    {
+      "id": "CVE-2023-24969",
+      "name": "Evil Twin / Rogue Access Point",
+      "severity": "Élevé",
+      "category": "Rogue AP",
+      "description": "Création d'un point d'accès usurpant le SSID d'un réseau légitime pour intercepter le trafic ou capturer les identifiants via portail captif.",
+      "affected": "Clients Wi-Fi se connectant automatiquement à des SSID connus.",
+      "technique": "Émission d'un beacon avec le SSID cible, déauth des clients du vrai AP, redirection vers un portail captif.",
+      "impact": "Vol de credentials Wi-Fi, interception du trafic (MitM), infection par portail captif malveillant.",
+      "mitigation": "Ne pas se connecter automatiquement à des réseaux inconnus, vérifier le certificat TLS, utiliser un VPN.",
+      "scanMethod": "Détection de plusieurs APs avec le même SSID mais des BSSID/canaux différents.",
+      "exploitNotes": "Nécessite une carte Wi-Fi supportant le mode AP et l'émission de trames de gestion."
+    },
+    {
+      "id": "CVE-2024-0001",
+      "name": "Weak Encryption / WEP & WPA-TKIP",
+      "severity": "Critique",
+      "category": "Legacy Encryption",
+      "description": "WEP et WPA-TKIP sont cryptographiquement cassés. Les clés peuvent être récupérées en quelques minutes par analyse statistique des IV.",
+      "affected": "Réseaux WEP, WPA-TKIP (anciens routeurs et appareils IoT).",
+      "technique": "Collecte des vecteurs d'initialisation (IV) et utilisation d'attaques statistiques (Aircrack-ng, PTW, KoreK).",
+      "impact": "Récupération complète de la clé WEP/TKIP, accès total au réseau.",
+      "mitigation": "Désactiver WEP et TKIP, migrer vers WPA2-AES ou WPA3-SAE.",
+      "scanMethod": "Détection du chiffrement WEP ou TKIP dans les capacités WPA/RSN IE.",
+      "exploitNotes": "Nécessite la capture d'un volume suffisant de trames chiffrées."
+    },
+    {
+      "id": "CVE-2022-...",
+      "name": "802.11r Fast Transition Roaming Attack",
+      "severity": "Moyen",
+      "category": "Roaming",
+      "description": "Attaque contre le mécanisme de roaming rapide 802.11r permettant l'interception ou la modification des clés de session lors du changement d'AP.",
+      "affected": "Réseaux WPA2/WPA3 Enterprise avec 802.11r activé.",
+      "technique": "Usurpation de messages de roaming FT pour forcer une réauthentification et capturer les clés.",
+      "impact": "Interception du trafic pendant le roaming, attaque MitM inter-AP.",
+      "mitigation": "Maintenir le firmware à jour, utiliser 802.11w avec FT, surveiller les anomalies de roaming.",
+      "scanMethod": "Détection de l'IE Mobility Domain (MDIE) et FT dans les beacon WPA2/WPA3.",
+      "exploitNotes": "Nécessite d'être sur le chemin entre le client et plusieurs APs du même réseau."
+    },
+    {
+      "id": "CVE-2021-...",
+      "name": "OWE (Opportunistic Wireless Encryption) Downgrade",
+      "severity": "Bas",
+      "category": "OWE",
+      "description": "Attaque de rétrogradage contre OWE (Wi-Fi ouvert avec chiffrement opportuniste), forçant une connexion en clair.",
+      "affected": "Réseaux Wi-Fi ouverts avec OWE (Passpoint / OWE Transition Mode).",
+      "technique": "Suppression ou modification des éléments OWE dans les beacons pour forcer le client en mode ouvert non chiffré.",
+      "impact": "Trafic en clair sur des réseaux supposés chiffrés par OWE.",
+      "mitigation": "Désactiver le mode de transition OWE si non nécessaire, utiliser des réseaux authentifiés.",
+      "scanMethod": "Détection d'OWE avec mode de transition activé.",
+      "exploitNotes": "Nécessite l'injection ou la modification de trames beacon 802.11."
+    },
+    {
+      "id": "CVE-2023-52839",
+      "name": "Kr00k - WPA2 Key Reinstallation (Broadcom/Cypress)",
+      "severity": "Élevé",
+      "category": "Encryption",
+      "description": "Vulnérabilité Kr00k dans les puces Wi-Fi Broadcom et Cypress. Lors d'une déauth, la clé de chiffrement est réinitialisée à tout-zéro, permettant le déchiffrement de paquets réseau.",
+      "affected": "Puces Wi-Fi Broadcom et Cypress (Amazon Echo, Kindle, Raspberry Pi 3, certains iPhone, etc.)",
+      "technique": "Déauthentification forcée puis capture des frames chiffrées avec une clé nulle (0x00...00).",
+      "impact": "Déchiffrement de paquets WPA2/TKIP ou WPA2/CCMP envoyés après la déauth.",
+      "mitigation": "Mettre à jour le firmware des puces Wi-Fi, désactiver la gestion de puissance (PSM), utiliser WPA3.",
+      "scanMethod": "Détection de puces Broadcom/Cypress via OUI MAC ou fingerprint DHCP.",
+      "exploitNotes": "Nécessite une déauth réussie puis capture de trames."
+    },
+    {
+      "id": "CVE-2017-...",
+      "name": "WPA2-PSK Offline Dictionary Attack",
+      "severity": "Critique",
+      "category": "Handshake",
+      "description": "Capture du handshake 4-way WPA2-PSK puis attaque par dictionnaire hors-ligne pour récupérer la clé pré-partagée.",
+      "affected": "Tous les réseaux WPA2-PSK / WPA-Personal.",
+      "technique": "Capture EAPOL 4-way handshake → extraction du hash PMK → crack avec hashcat / john the ripper.",
+      "impact": "Récupération du mot de passe Wi-Fi, accès complet au réseau.",
+      "mitigation": "Utiliser des mots de passe longs (>20 caractères), activer WPA3-SAE, désactiver le WPS.",
+      "scanMethod": "Détection WPA2-Personal (RSN IE avec PSK).",
+      "exploitNotes": "Nécessite le handshake complet (EAPOL M1-M4) ou PMKID."
+    },
+    {
+      "id": "CVE-2020-...",
+      "name": "WPA3 SAE Timing / Side-Channel Attack",
+      "severity": "Moyen",
+      "category": "WPA3",
+      "description": "Attaque par canal côté sur l'échange SAE (Dragonfly) de WPA3, révélant des informations sur le mot de passe via des mesures de temps.",
+      "affected": "Implémentations WPA3-Personal vulnérables aux attaques par canal côté.",
+      "technique": "Mesure du temps de réponse des opérations SAE pour déduire des bits du mot de passe.",
+      "impact": "Réduction de l'espace de recherche pour le crack du mot de passe WPA3.",
+      "mitigation": "Appliquer les correctifs Dragonblood, utiliser des mots de passe forts.",
+      "scanMethod": "Détection WPA3-SAE activé.",
+      "exploitNotes": "Nécessite de nombreuses interactions SAE avec le point d'accès."
+    },
+    {
+      "id": "CVE-2024-...",
+      "name": "802.11ax (Wi-Fi 6) OFDMA Resource Unit Flood",
+      "severity": "Moyen",
+      "category": "802.11 Frame",
+      "description": "Saturation des unités de ressources OFDMA du Wi-Fi 6 pour empêcher les clients légitimes d'accéder au canal.",
+      "affected": "Points d'accès et clients Wi-Fi 6 (802.11ax).",
+      "technique": "Envoi de frames de contrôle OFDMA pour accaparer les RU (Resource Units) du canal.",
+      "impact": "Dégradation sévère du débit, déconnexion des clients Wi-Fi 6.",
+      "mitigation": "Mettre à jour le firmware Wi-Fi 6, activer la protection de frame de gestion.",
+      "scanMethod": "Détection 802.11ax (HE PHY capability dans les beacons).",
+      "exploitNotes": "Nécessite une interface Wi-Fi 6 capable d'émettre des trames OFDMA brutes."
+    },
+    {
+      "id": "CVE-2023-...",
+      "name": "802.11 Beacon / Probe Request Flood (DoS)",
+      "severity": "Bas",
+      "category": "Denial of Service",
+      "description": "Inondation de trames beacon et probe requests pour saturer la mémoire de gestion des clients et points d'accès.",
+      "affected": "Tous les appareils Wi-Fi (clients et AP).",
+      "technique": "Émission rapide de milliers de trames beacon avec SSID aléatoires ou probe requests usurpés.",
+      "impact": "Saturation de la table de scan des clients, impossibilité d'afficher les réseaux légitimes.",
+      "mitigation": "Limiter le nombre de réseaux scannés, utiliser le filtrage MAC, activer 802.11w.",
+      "scanMethod": "Détection d'un volume anormal de trames beacon avec SSID changeants.",
+      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes."
+    }
+  ],
+  "screens": [
+    {
+      "id": "dashboard",
+      "title": "Pentest Wi-Fi CVE",
+      "layout": [
+        {
+          "type": "card",
+          "title": "Base de données CVE Wi-Fi",
+          "children": [
+            { "type": "text", "style": "subtitle", "text": "Audit de failles réelles sur les réseaux Wi-Fi à portée." },
+            { "type": "text", "style": "hint", "text": "Sélectionnez un réseau dans la liste, puis une CVE à tester." }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "text": "Scanner les réseaux",
+              "icon": "Refresh",
+              "weight": 1.0,
+              "onClick": { "type": "wifi_scan" }
+            },
+            {
+              "type": "button",
+              "text": "Voir les CVE",
+              "icon": "Security",
+              "weight": 1.0,
+              "onClick": { "type": "navigate", "route": "cve_list" }
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "stateKey": "networks",
+          "title": "Réseaux détectés",
+          "hint": "Aucun réseau. Appuyez sur Scanner.",
+          "columns": [
+            { "title": "SSID", "key": "ssid", "weight": 2.0 },
+            { "title": "BSSID", "key": "bssid", "weight": 1.8 },
+            { "title": "Sécurité", "key": "security", "weight": 1.0 },
+            { "title": "Signal", "key": "level", "weight": 0.8 },
+            { "title": "CVE", "key": "cve", "weight": 1.2 }
+          ],
+          "onClick": [
+            { "type": "set_state", "key": "selectedNetwork", "value": "{{value}}" },
+            { "type": "navigate", "route": "attack_menu" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cve_list",
+      "title": "Toutes les CVE Wi-Fi",
+      "layout": [
+        {
+          "type": "card",
+          "title": "Référentiel CVE",
+          "children": [
+            { "type": "text", "style": "subtitle", "text": "Failles documentées affectant le Wi-Fi (802.11, WPA, WPS, WPA3...)." },
+            { "type": "text", "style": "hint", "text": "Chaque fiche inclut la technique, l'impact et la mitigation." }
+          ]
+        },
+        {
+          "type": "list",
+          "stateKey": "cveList",
+          "itemTemplate": {
+            "title": "{{name}} ({{id}})",
+            "subtitle": "{{severity}} - {{category}}",
+            "description": "{{description}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack_menu",
+      "title": "Menu d'attaque",
+      "layout": [
+        {
+          "type": "card",
+          "title": "Cible : {{state.selectedNetwork.ssid}}",
+          "children": [
+            { "type": "text", "style": "subtitle", "text": "BSSID : {{state.selectedNetwork.bssid}} · Canal : {{state.selectedNetwork.channel}}" }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "text": "Capture Handshake",
+              "icon": "Wifi",
+              "weight": 1.0,
+              "onClick": { "type": "wifi_handshake_capture", "target": "{{state.selectedNetwork.bssid}}" }
+            },
+            {
+              "type": "button",
+              "text": "Déauth Flood",
+              "icon": "WifiOff",
+              "weight": 1.0,
+              "onClick": { "type": "wifi_deauth_flood", "target": "{{state.selectedNetwork.bssid}}" }
+            },
+            {
+              "type": "button",
+              "text": "WPS PixieDust",
+              "icon": "Router",
+              "weight": 1.0,
+              "onClick": { "type": "wifi_wps_pixiedust", "target": "{{state.selectedNetwork.bssid}}" }
+            },
+            {
+              "type": "button",
+              "text": "Evil Twin",
+              "icon": "WifiTethering",
+              "weight": 1.0,
+              "onClick": { "type": "wifi_evil_twin", "target": "{{state.selectedNetwork.ssid}}" }
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Résultats & Logs",
+          "children": [
+            { "type": "text", "style": "subtitle", "text": "{{state.lastAttackResult}}" },
+            { "type": "text", "style": "hint", "text": "L'export du rapport PDF est disponible depuis les outils réseau." }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -52,7 +52,7 @@ jobs:
         id: sync_step
         run: |
           echo "Adding upstream remote..."
-          git remote add upstream https://github.com/unvoiddd/Dolphy-App.git || git remote set-url upstream https://github.com/unvoiddd/Dolphy-App.git
+          git remote add upstream https://github.com/unvoiddd/Deadcow-App.git || git remote set-url upstream https://github.com/unvoiddd/Deadcow-App.git
           git fetch upstream main || git fetch upstream master || true
 
           UPSTREAM_BRANCH="main"
@@ -73,7 +73,7 @@ jobs:
               git checkout --ours app/src/main/res/values-en/strings.xml || true
               git checkout --ours app/src/main/res/values-fr/strings.xml || true
               git checkout --ours app/src/main/res/values-ru/strings.xml || true
-              git checkout --ours app/src/main/java/com/droid/dolphy/AppLocale.kt || true
+              git checkout --ours app/src/main/java/com/droid/Deadcow/AppLocale.kt || true
               git checkout --ours app/build.gradle.kts || true
               git add -A
               git commit -m "chore(sync): resolve upstream merge keeping Deadcow customizations"

@@ -270,9 +270,9 @@ class PluginRuntimeSession:
             "BasePlugin": BasePlugin,
             "api": bridge,
             "ui": self.ui,
-            "__name__": "dolphy_plugin_" + self.manifest["id"],
+            "__name__": "Deadcow_plugin_" + self.manifest["id"],
         }
-        exec(compile(source, self.manifest["id"] + ".dolphyplugin", "exec"), self.namespace, self.namespace)
+        exec(compile(source, self.manifest["id"] + ".deadcowplugin", "exec"), self.namespace, self.namespace)
         self.plugin = self._create_plugin()
         if self.plugin is not None:
             self.plugin.api = bridge

@@ -269,7 +269,6 @@
     <string name="hid_blueducky_info_title">Canard Bleu</string>
     <string name="hid_blueducky_info_body">Effectue une connexion silencieuse aux appareils via la vulnérabilité Blue Ducky (CVE-2023-45866) — HID sans code PIN ni boîtes de dialogue de confirmation d\'association.\n\nFonctionne contre les cibles vulnérables :\n• Android 4.2.2 – Android 13 (patchs de sécurité Bluetooth antérieurs à 2023/2024)\n• Piles Linux BlueZ non corrigées\n• Certaines premières révisions iOS/macOS\n\nSur Android 14+ et Pour les OEM fraîchement corrigés, l\'hôte peut toujours exiger une confirmation ou rejeter le HID non authentifié. \"Connect\" est le chemin normal avec les boîtes de dialogue ; \"Connexion silencieuse\" utilise le couplage silencieux Just Works + confirmation automatique.</string>
     <string name="audio_whisper_pair">ChuchotementPaire</string>
-    <string name="audio_deadcow_pair">Paire De Vache Morte</string>
     <string name="audio_hijack_starting">Début du détournement…</string>
     <string name="audio_hijack_ok">Détournement : %1$s</string>
     <string name="audio_hijack_fail">Échec du piratage : %1$s</string>
@@ -885,7 +884,6 @@ Sous licence GNU GPL.</string>
     <string name="qr_name_label">Nom</string>
     <string name="qr_link_or_text">Lien ou texte</string>
     <string name="smarttv_cast_card_description">Diffusez des vidéos sur votre téléviseur via Chromecast, DIAL, DLNA et UPnP</string>
-    <string name="other_deadcow_chat_desc">Discutez BLE avec d\'autres utilisateurs de Deadcow</string>
     <string name="wifi_brute_force_passwords">Mots de passe pour Brute-Force</string>
     <string name="wifi_brute_force_desc">Activez les groupes de mots de passe pour le forçage brutal. Commande = traitement de la commande.</string>
     <string name="wifi_import_passwords">Importer depuis .txt</string>
@@ -1050,12 +1048,11 @@ Sous licence GNU GPL.</string>
     <string name="customize_animations_set_success">Animation définie comme permanente sur l\'écran d\'accueil</string>
     <string name="customize_animations_reset_success">Animation réinitialisée en mode standard</string>
     <string name="hid_bad_hid_mode">Mode Bad HID</string>
-    <string name="audio_dolphy_pair">DeadcowPair</string>
+    <string name="audio_deadcow_pair">DeadcowPair</string>
     <string name="hid_device_name_label">Nom de l\'appareil : %s</string>
     <string name="hid_change_name_title">Entrez un nom</string>
     <string name="hid_change_name_hint">Entrez un nom</string>
     <string name="hid_change_name_description">Entrez un nom depuis lequel les requêtes seront envoyées aux appareils sélectionnés. Recommandé : « WI-FI gratuit » ou « Modem Internet » pour inciter à confirmer l\'appairage.</string>
-    <string name="onboarding_in_dolphy">dans Deadcow !</string>
     <string name="settings_cyclic_dolphin_animation">Animation cyclique</string>
     <string name="smarttv_cast_title">SmartTV Cast</string>
     <string name="whisperpair_tws_title">Interception TWS</string>
@@ -1114,9 +1111,20 @@ Sous licence GNU GPL.</string>
     <string name="lan_mitm_log_http">HTTP · %s</string>
     <string name="lan_mitm_log_auth">Basic-auth · %s</string>
     <string name="lan_mitm_log_portal">Portail · %s</string>
-    <string name="other_dolphy_chat_desc">Chat BLE avec d\'autres utilisateurs Deadcow</string>
+    <string name="other_deadcow_chat_desc">Chat BLE avec d\'autres utilisateurs Deadcow</string>
     <string name="tv_remotes_label">Téléviseurs</string>
     <string name="other_ble_spam_desc">Spam de requêtes d\'appairage Apple, Android, Windows, Samsung</string>
     <string name="other_bond_spam_desc">Requêtes d\'association Bluetooth Classic (Bond flood)</string>
     <string name="ble_swift_pair_windows">Swift Pair sur Windows</string>
+    <string name="wifi_cve_title">Pentest Wi-Fi CVE</string>
+    <string name="wifi_cve_desc">Audit de failles Wi-Fi réelles (KRACK, Dragonblood, FragAttacks, WPS, PMKID, Rogue AP, Deauth…)</string>
+    <string name="wifi_cve_need_perms">Autorisations Wi-Fi requises</string>
+    <string name="wifi_cve_need_perms_desc">Deadcow a besoin d\'accéder aux réseaux Wi-Fi et de modifier l\'état du Wi-Fi pour effectuer les audits CVE.</string>
+
+    <!-- Android Crash -->
+    <string name="android_crash_title">Crash Android</string>
+    <string name="android_crash_desc">Declencher un crash Android (test de robustesse / exploitation)</string>
+    <string name="android_crash_soft">Crash Soft</string>
+    <string name="android_crash_hard">Crash Hard</string>
+    <string name="android_crash_injected">Crash injecté</string>
 </resources>

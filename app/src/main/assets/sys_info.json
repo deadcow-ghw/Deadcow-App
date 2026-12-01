@@ -3,11 +3,11 @@ import material.icons.SettingsBluetooth
 import material.icons.Security
 
 {
-  "id": "com.droid.dolphy.sysinfo",
+  "id": "com.droid.Deadcow.sysinfo",
   "name": "System Info",
   "version": "1.0.0",
   "description": "Показывает информацию о системе и Root-статус",
-  "author": "Dolphy Team",
+  "author": "Deadcow Team",
   "icon": "Info",
   "permissions": ["hardware.root", "hardware.shell"],
   "state": {
