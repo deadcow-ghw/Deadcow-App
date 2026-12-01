@@ -52,7 +52,7 @@ jobs:
         id: sync_step
         run: |
           echo "Adding upstream remote..."
-          git remote add upstream https://github.com/unvoiddd/Deadcow-App.git || git remote set-url upstream https://github.com/unvoiddd/Deadcow-App.git
+          git remote add upstream https://github.com/deadcow-ghw/Deadcow-App.git || git remote set-url upstream https://github.com/deadcow-ghw/Deadcow-App.git
           git fetch upstream main || git fetch upstream master || true
 
           UPSTREAM_BRANCH="main"
