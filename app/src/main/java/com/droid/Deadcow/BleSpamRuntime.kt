@@ -53,7 +53,7 @@ object BleSpamRuntime {
         val decision = PluginBluetoothHooks.action("bluetooth.ble.delay.change", JSONObject().put("delayMs", delay))
         if (decision.cancelled || decision.handled) return
         val effectiveDelay = runCatching { JSONObject(decision.payloadJson).optInt("delayMs", delay) }.getOrDefault(delay)
-        val clamped = effectiveDelay.coerceIn(10, 1000)
+        val clamped = effectiveDelay.coerceIn(100, 2000)
         _bleDelay.value = clamped
         Helper.delay = clamped
         PluginBleModeRegistry.delayChanged(clamped)
@@ -207,7 +207,7 @@ object BleSpamRuntime {
                 val item = items.random()
                 val spammer = item.spammerFactory()
                 spammer.start()
-                delay(_bleDelay.value.toLong().coerceAtLeast(20))
+                delay(_bleDelay.value.toLong().coerceAtLeast(200))
                 spammer.stop()
             }
         }

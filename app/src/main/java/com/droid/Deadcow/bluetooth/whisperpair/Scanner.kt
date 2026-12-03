@@ -2,6 +2,7 @@ package com.droid.Deadcow.bluetooth.whisperpair
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
@@ -25,7 +26,7 @@ class Scanner(
     private val timeoutHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private val timeoutRunnable = Runnable {
         if (isScanning) {
-            Log.d(TAG, "Auto-stopping BLE scan after timeout (${SCAN_TIMEOUT_MS}ms) to prevent battery drain")
+            Log.d(TAG, "Auto-stopping BLE scan after timeout ($SCAN_TIMEOUT_MS ms) to prevent battery drain")
             stopScanning()
         }
     }
@@ -45,6 +46,37 @@ class Scanner(
         }
     }
 
+    /**
+     * Extrait le nom le plus précis possible de l'appareil Bluetooth.
+     * Priorité : nom du scan record > nom de l'appareil (device.name) > adresse MAC formatée.
+     * Ceci évite d'afficher "Apple Inc." ou "Unknown" à la place du vrai nom (ex: Samsung Galaxy A41).
+     */
+    @SuppressLint("MissingPermission")
+    private fun extractDeviceName(result: ScanResult): String {
+        val device = result.device
+        val scanRecord = result.scanRecord
+
+        // 1. Nom diffusé dans le scan record (le plus fiable pour le nom d'affichage)
+        val scanRecordName = scanRecord?.deviceName
+        if (scanRecordName != null && scanRecordName.isNotBlank() && scanRecordName != "Unknown") {
+            return scanRecordName.trim()
+        }
+
+        // 2. Nom de l'appareil Bluetooth (device.name)
+        val deviceName = device.name
+        if (deviceName != null && deviceName.isNotBlank() && deviceName != "Unknown" && deviceName != "Appareil inconnu") {
+            return deviceName.trim()
+        }
+
+        // 3. Fallback : adresse MAC formatée pour identifier l'appareil de façon unique
+        val address = device.address
+        if (address != null && address.isNotBlank()) {
+            return "Appareil ${address.takeLast(5).replace(":", "-")}"
+        }
+
+        return "Appareil BLE"
+    }
+
     @SuppressLint("MissingPermission")
     private fun processScanResult(result: ScanResult) {
         val device = result.device
@@ -52,7 +84,8 @@ class Scanner(
 
         val serviceData = scanRecord.getServiceData(FAST_PAIR_SERVICE_UUID)
 
-        val advertisedName = scanRecord.deviceName ?: device.name
+        // Utilise la fonction robuste d'extraction du nom
+        val advertisedName = extractDeviceName(result)
 
         if (serviceData != null) {
             val fastPairDevice = parseFastPairAdvertisement(
@@ -92,25 +125,15 @@ class Scanner(
         if (data.isNotEmpty()) {
             val firstByte = data[0].toInt() and 0xFF
 
-
-
-
             if (data.size == 3 && (firstByte and 0x80) == 0) {
                 modelId = data.joinToString("") { "%02X".format(it) }
                 isPairingMode = true
                 Log.d(TAG, "Device in PAIRING MODE: $address, Model ID: $modelId")
-            }
-
-
-            else if ((firstByte and 0x60) != 0) {
+            } else if ((firstByte and 0x60) != 0) {
                 hasAccountKeyFilter = true
                 isPairingMode = false
                 Log.d(TAG, "Device in IDLE mode (has account key filter): $address")
-            }
-
-            else if (data.size > 3) {
-
-
+            } else if (data.size > 3) {
                 if ((firstByte and 0x80) == 0) {
                     modelId = data.take(3).joinToString("") { "%02X".format(it) }
                 }
@@ -200,4 +223,3 @@ class Scanner(
 
     fun isCurrentlyScanning(): Boolean = isScanning
 }
-

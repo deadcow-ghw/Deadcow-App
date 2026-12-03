@@ -26,10 +26,17 @@ import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Key
+
+
 import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.SimCard
+
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.DeviceHub
+import androidx.compose.material.icons.filled.CreditCard
+import androidx.compose.material.icons.filled.Train
+
+
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.outlined.History
@@ -44,6 +51,7 @@ import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -655,7 +663,15 @@ private fun HistoryRow(item: NfcScanEntity, onClick: () -> Unit) {
     ) {
         Column {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(item.type, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(
+                        imageVector = getTypeIcon(item),
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(getTypeLabel(item), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+                }
                 Text(df.format(Date(item.scannedAtMillis)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(modifier = Modifier.height(6.dp))
@@ -691,6 +707,8 @@ internal fun enableNfcForegroundDispatch(activity: Activity, enabled: Boolean) {
         adapter.enableForegroundDispatch(activity, pending, filters, null)
     }
 }
+
+
 
 private fun extractFirstUrl(content: String?): String? {
     if(content.isNullOrBlank()) return null
@@ -728,5 +746,35 @@ private fun buildEmulationUrl(scan: NfcScanEntity?): String {
     if(!fromTag.isNullOrBlank()) return fromTag
     val uid = scan?.uidHex?.replace(" ", "")?.lowercase(Locale.getDefault()).orEmpty().ifBlank { "unknown" }
     return "https://Deadcow.tag/$uid"
+}
+
+
+
+
+
+private fun getTypeLabel(scan: NfcScanEntity): String {
+    val t = (scan.type ?: "").lowercase()
+    val emvInfo = (scan.emvInfo ?: "").lowercase()
+    if (scan.emvDetected || t.contains("emv")) {
+        if ("carte bancaire" in emvInfo || "cb" in emvInfo) return "Carte Bancaire (CB)"
+        if ("visa" in emvInfo) return "Carte Bancaire Visa"
+        if ("mastercard" in emvInfo) return "Carte Bancaire Mastercard"
+        return "Carte Bancaire / EMV"
+    }
+    if (t.contains("ntag") || "badge" in t || "transport" in t) return "Badge NFC / Transport"
+    if (t.contains("type 4") || "desfire" in t || "isodep" in t) return "Badge Contrôle d'Accès"
+    if ("intercom" in t || "verrou" in t) return "Badge Verrou / Intercom"
+    if (t.isNotBlank()) return scan.type!!.capitalize()
+    return "Tag NFC inconnu"
+}
+
+private fun getTypeIcon(scan: NfcScanEntity): ImageVector {
+    val t = (scan.type ?: "").lowercase()
+    val emvInfo = (scan.emvInfo ?: "").lowercase()
+    if (scan.emvDetected || t.contains("emv")) return Icons.Default.CreditCard
+    if (t.contains("ntag") || "badge" in t || "transport" in t) return Icons.Default.Train
+    if (t.contains("type 4") || "desfire" in t || "isodep" in t) return Icons.Default.DeviceHub
+    if ("intercom" in t || "verrou" in t) return Icons.Default.Key
+    return Icons.Default.Wifi
 }
 
