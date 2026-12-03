@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -1147,6 +1148,8 @@ enum class Layer { DEFAULT, FUNCTION }
 
 
 
+enum class KeyboardLayout { QWERTY, AZERTY }
+
 @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
 @Composable
 fun Keyboard(
@@ -1155,9 +1158,11 @@ fun Keyboard(
     settingsPlum: @Composable (Modifier) -> Unit,
     capsLock: Boolean,
     modifier: Modifier = Modifier,
-    scale: Float = 1f
+    scale: Float = 1f,
+    keyboardLayout: KeyboardLayout = KeyboardLayout.QWERTY
 ) {
     var layer by remember { mutableStateOf(Layer.DEFAULT) }
+    var layout by remember { mutableStateOf(keyboardLayout) }
 
     Column(modifier = modifier) {
         val keyWidth = 55.dp
@@ -1264,6 +1269,36 @@ fun Keyboard(
             PlumModifier(hidConnection, "MOD_RMETA", label = "Win", modifier = key(1.2f))
             PlumSymbol(hidConnection, "APPLICATION", label = "≣", modifier = key(1.2f))
             PlumModifier(hidConnection, "MOD_RCTRL", label = "Ctrl", modifier = key(1.5f))
+        }
+
+        // Layout toggle (AZERTY/QWERTY)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = if (layout == KeyboardLayout.QWERTY) "QWERTY" else "AZERTY",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            com.droid.Deadcow.AccentButton(
+                onClick = { layout = if (layout == KeyboardLayout.QWERTY) KeyboardLayout.AZERTY else KeyboardLayout.QWERTY },
+                modifier = Modifier.height(32.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (layout == KeyboardLayout.QWERTY) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (layout == KeyboardLayout.QWERTY) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(
+                    text = if (layout == KeyboardLayout.QWERTY) "AZERTY" else "QWERTY",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
