@@ -200,12 +200,6 @@
             android:foregroundServiceType="connectedDevice"
             android:stopWithTask="false" />
 
-        <service
-            android:name=".qr.server.QrSpooferService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync"
-            android:stopWithTask="false" />
-
         <receiver
             android:name=".BleSpamWidgetProvider"
             android:exported="true">

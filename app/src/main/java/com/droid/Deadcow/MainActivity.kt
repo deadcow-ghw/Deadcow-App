@@ -1444,21 +1444,11 @@ fun MainScaffold(
             }
             composable("nfc_master_key") { NfcMasterKeyScreen(screenNavController, nfcViewModel) }
             composable("other/nfc_master_key") { NfcMasterKeyScreen(screenNavController, nfcViewModel) }
-            composable("nfc_audio_spoofer") {
-                val accentColor = MaterialTheme.colorScheme.primary
-                NfcAudioSpooferScreen(screenNavController, accentColor = accentColor)
-            }
-            composable("other/nfc_audio_spoofer") {
-                val accentColor = MaterialTheme.colorScheme.primary
-                NfcAudioSpooferScreen(screenNavController, accentColor = accentColor)
-            }
             composable("nfc_trolls") {
                 com.droid.Deadcow.nfc.ui.NfcTrollsScreen(screenNavController)
             }
             composable("other/nfc_trolls") {
-                com.droid.Deadcow.nfc.ui.NfcTrollsScreen(screenNavController)
             }
-
             composable("other/Deadcow_chat") {
                 com.droid.Deadcow.chat.GlobalChatScreen(screenNavController)
             }
@@ -1561,8 +1551,6 @@ fun MainScaffold(
             composable("other/qr_tools") { QrToolsScreen(screenNavController) }
             composable("qr_generator_main") { QrGeneratorMainScreen(screenNavController) }
             composable("other/qr_generator_main") { QrGeneratorMainScreen(screenNavController) }
-            composable("qr_audio_spoofer") { QrAudioSpooferScreen(screenNavController) }
-            composable("other/qr_audio_spoofer") { QrAudioSpooferScreen(screenNavController) }
             composable("qr_detail/{qrId}") { backStackEntry ->
                 val qrId = backStackEntry.arguments?.getString("qrId") ?: ""
                 QrDetailScreen(qrId, screenNavController)
@@ -2013,7 +2001,6 @@ private val OTHER_ROUTE_PREFIXES = setOf(
     "network_diagnostic_hub",
     "bluetooth_whisperpair",
     "qr_tools",
-    "qr_audio_spoofer",
     "ir_tv_home",
     "ir_flipper_home",
     "ir_favorites",
