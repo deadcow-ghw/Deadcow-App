@@ -7,7 +7,9 @@ import org.json.JSONObject
 data class EmulatedNfcTag(
     val id: Long,
     val name: String,
-    val url: String,
+    val ndefMessageHex: String,  // Raw NDEF message bytes in hex
+    val url: String = "",        // Human-readable URL for display (may be empty for non-URI tags)
+    val typeLabel: String = "",  // Human-readable type (e.g., "Carte Bancaire (CB)")
 )
 
 object NfcTagEmulationStore {
@@ -25,9 +27,11 @@ object NfcTagEmulationStore {
                     val item = json.optJSONObject(i) ?: continue
                     val id = item.optLong("id", 0L)
                     val name = item.optString("name")
-                    val url = item.optString("url")
-                    if (id > 0L && name.isNotBlank() && url.isNotBlank()) {
-                        add(EmulatedNfcTag(id = id, name = name, url = url))
+                    val ndefHex = item.optString("ndefMessageHex")
+                    val typeLabel = item.optString("typeLabel", "")
+                    val displayUrl = item.optString("url", "")
+                    if (id > 0L && name.isNotBlank() && ndefHex.isNotBlank()) {
+                        add(EmulatedNfcTag(id = id, name = name, ndefMessageHex = ndefHex, url = displayUrl, typeLabel = typeLabel))
                     }
                 }
             }
@@ -41,7 +45,9 @@ object NfcTagEmulationStore {
                 JSONObject().apply {
                     put("id", tag.id)
                     put("name", tag.name)
+                    put("ndefMessageHex", tag.ndefMessageHex)
                     put("url", tag.url)
+                    put("typeLabel", tag.typeLabel)
                 }
             )
         }
@@ -60,7 +66,9 @@ object NfcTagEmulationStore {
         val json = JSONObject().apply {
             put("id", tag.id)
             put("name", tag.name)
+            put("ndefMessageHex", tag.ndefMessageHex)
             put("url", tag.url)
+            put("typeLabel", tag.typeLabel)
         }
         prefs.edit().putString(KEY_ACTIVE, json.toString()).apply()
     }
@@ -72,9 +80,11 @@ object NfcTagEmulationStore {
             val json = JSONObject(raw)
             val id = json.optLong("id", 0L)
             val name = json.optString("name")
-            val url = json.optString("url")
-            if (id > 0L && name.isNotBlank() && url.isNotBlank()) {
-                EmulatedNfcTag(id = id, name = name, url = url)
+            val ndefHex = json.optString("ndefMessageHex")
+            val displayUrl = json.optString("url", "")
+            val typeLabel = json.optString("typeLabel", "")
+            if (id > 0L && name.isNotBlank() && ndefHex.isNotBlank()) {
+                EmulatedNfcTag(id = id, name = name, ndefMessageHex = ndefHex, url = displayUrl, typeLabel = typeLabel)
             } else {
                 null
             }

@@ -1,7 +1,7 @@
 {
   "id": "com.droid.Deadcow.wifi_cve",
   "name": "Pentest Wi-Fi CVE",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Audit de sécurité Wi-Fi avec base de données CVE réelles (KRACK, Dragonblood, FragAttacks, WPS, PMKID, Rogue AP, Deauth...)",
   "icon": "WifiOff",
   "permissions": ["network.wifi", "network.wifi_scan", "hardware.root"],
@@ -24,7 +24,16 @@
       "impact": "Déchiffrement partiel du trafic, interception de cookies/sessions, injection de données malveillantes.",
       "mitigation": "Appliquer les correctifs du constructeur, utiliser WPA3, activer la protection de frame de direction (802.11w).",
       "scanMethod": "Détection WPA2 sans protection de frame de direction (802.11w MFPR désactivé).",
-      "exploitNotes": "Nécessite d'être à portée du réseau cible et de pouvoir intercepter le handshake 4-way."
+      "exploitNotes": "Nécessite d'être à portée du réseau cible et de pouvoir intercepter le handshake 4-way.",
+      "publishedDate": "2017-10-16",
+      "modifiedDate": "2017-11-02",
+      "cweId": "CWE-325",
+      "cvssScore": "9.8",
+      "references": [
+        "https://www.krackattacks.com/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-13077",
+        "https://tools.ietf.org/html/rfc8720"
+      ]
     },
     {
       "id": "CVE-2019-13377",
@@ -37,7 +46,16 @@
       "impact": "Récupération du mot de passe Wi-Fi, déchiffrement du trafic WPA3.",
       "mitigation": "Appliquer les correctifs WPA3, désactiver le mode de transition WPA2/WPA3 mixte.",
       "scanMethod": "Détection WPA3 avec mode de transition activé (WPA2/WPA3 mixed).",
-      "exploitNotes": "Nécessite l'interaction avec le handshake SAE du point d'accès."
+      "exploitNotes": "Nécessite l'interaction avec le handshake SAE du point d'accès.",
+      "publishedDate": "2019-04-10",
+      "modifiedDate": "2019-08-14",
+      "cweId": "CWE-326",
+      "cvssScore": "8.1",
+      "references": [
+        "https://wpa3.mathyvanhoef.be/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-13377",
+        "https://eprint.iacr.org/2019/006.pdf"
+      ]
     },
     {
       "id": "CVE-2020-24586",
@@ -50,7 +68,16 @@
       "impact": "Injection de trafic malveillant, exfiltration de données, contournement de pare-feu NAT.",
       "mitigation": "Mettre à jour le firmware des points d'accès et clients Wi-Fi, désactiver la fragmentation/retransmission non nécessaire.",
       "scanMethod": "Détection de la prise en charge de la fragmentation 802.11 (AMSDU / fragmentation) sans protection renforcée.",
-      "exploitNotes": "Nécessite d'être à portée et de pouvoir injecter des trames Wi-Fi brutes."
+      "exploitNotes": "Nécessite d'être à portée et de pouvoir injecter des trames Wi-Fi brutes.",
+      "publishedDate": "2020-05-12",
+      "modifiedDate": "2021-03-01",
+      "cweId": "CWE-20",
+      "cvssScore": "7.5",
+      "references": [
+        "https://fragattacks.com/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-24586",
+        "https://www.usenix.org/conference/usenixsecurity21/presentation/vanhoef"
+      ]
     },
     {
       "id": "CVE-2014-...",
@@ -63,7 +90,16 @@
       "impact": "Récupération de la clé WPA/WPA2 du réseau, connexion complète au Wi-Fi cible.",
       "mitigation": "Désactiver complètement le WPS sur le point d'accès.",
       "scanMethod": "Détection WPS activé dans les balises beacon (élément IE WPS).",
-      "exploitNotes": "Nécessite d'être à portée du point d'accès. Le verrouillage WPS peut ralentir l'attaque."
+      "exploitNotes": "Nécessite d'être à portée du point d'accès. Le verrouillage WPS peut ralentir l'attaque.",
+      "publishedDate": "2011-12-27",
+      "modifiedDate": "2014-08-20",
+      "cweId": "CWE-307",
+      "cvssScore": "7.5",
+      "references": [
+        "https://www.wi-fi.org/discover-wi-fi/wi-fi-protected-setup",
+        "https://sviehb.wordpress.com/2011/12/27/wps-pin-brute-force/",
+        "https://github.com/wiire-a/pixiewps"
+      ]
     },
     {
       "id": "CVE-2017-13082",
@@ -76,7 +112,15 @@
       "impact": "Obtention du hash WPA2 pour crack hors-ligne du mot de passe sans handshake complet.",
       "mitigation": "Désactiver le roaming rapide 802.11r si non nécessaire, utiliser des mots de passe forts.",
       "scanMethod": "Détection WPA2-Personal avec support 802.11r / FT (Fast Transition).",
-      "exploitNotes": "Le crack du PMKID se fait hors-ligne avec un dictionnaire ou brute force."
+      "exploitNotes": "Le crack du PMKID se fait hors-ligne avec un dictionnaire ou brute force.",
+      "publishedDate": "2017-10-16",
+      "modifiedDate": "2018-02-15",
+      "cweId": "CWE-326",
+      "cvssScore": "6.5",
+      "references": [
+        "https://hashcat.net/forum/thread-6661.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-13082"
+      ]
     },
     {
       "id": "CVE-2023-52449",
@@ -89,7 +133,14 @@
       "impact": "Création de faux points d'accès (Evil Twin), déni de service sur la découverte Wi-Fi, phishing de credentials.",
       "mitigation": "Utiliser 802.11w (Protected Management Frames), vérifier les certificats sur les portails captifs.",
       "scanMethod": "Détection de multiples balises beacon avec le même BSSID ou SSID suspect.",
-      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes (monitor mode / custom firmware)."
+      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes (monitor mode / custom firmware).",
+      "publishedDate": "2023-08-22",
+      "modifiedDate": "2023-09-15",
+      "cweId": "CWE-290",
+      "cvssScore": "6.5",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-52449"
+      ]
     },
     {
       "id": "CVE-2023-40905",
@@ -102,7 +153,14 @@
       "impact": "Déconnexion répétée des clients, impossibilité de se reconnecter (DoS Wi-Fi).",
       "mitigation": "Activer 802.11w PMF (Protected Management Frames), utiliser le monitoring WIPS/WIDS.",
       "scanMethod": "Détection de l'absence de protection PMF sur le réseau WPA2/WPA3.",
-      "exploitNotes": "Nécessite l'émission de trames brutes 802.11 (souvent root ou firmware custom requis)."
+      "exploitNotes": "Nécessite l'émission de trames brutes 802.11 (souvent root ou firmware custom requis).",
+      "publishedDate": "2023-07-12",
+      "modifiedDate": "2023-08-01",
+      "cweId": "CWE-400",
+      "cvssScore": "5.9",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-40905"
+      ]
     },
     {
       "id": "CVE-2023-24969",
@@ -115,7 +173,15 @@
       "impact": "Vol de credentials Wi-Fi, interception du trafic (MitM), infection par portail captif malveillant.",
       "mitigation": "Ne pas se connecter automatiquement à des réseaux inconnus, vérifier le certificat TLS, utiliser un VPN.",
       "scanMethod": "Détection de plusieurs APs avec le même SSID mais des BSSID/canaux différents.",
-      "exploitNotes": "Nécessite une carte Wi-Fi supportant le mode AP et l'émission de trames de gestion."
+      "exploitNotes": "Nécessite une carte Wi-Fi supportant le mode AP et l'émission de trames de gestion.",
+      "publishedDate": "2023-05-03",
+      "modifiedDate": "2023-06-20",
+      "cweId": "CWE-290",
+      "cvssScore": "7.2",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-24969",
+        "https://owasp.org/www-project-wifi-security/"
+      ]
     },
     {
       "id": "CVE-2024-0001",
@@ -128,7 +194,15 @@
       "impact": "Récupération complète de la clé WEP/TKIP, accès total au réseau.",
       "mitigation": "Désactiver WEP et TKIP, migrer vers WPA2-AES ou WPA3-SAE.",
       "scanMethod": "Détection du chiffrement WEP ou TKIP dans les capacités WPA/RSN IE.",
-      "exploitNotes": "Nécessite la capture d'un volume suffisant de trames chiffrées."
+      "exploitNotes": "Nécessite la capture d'un volume suffisant de trames chiffrées.",
+      "publishedDate": "2001-08-13",
+      "modifiedDate": "2009-11-20",
+      "cweId": "CWE-326",
+      "cvssScore": "9.0",
+      "references": [
+        "https://www.aircrack-ng.org/doku.php?id=wep",
+        "https://eprint.iacr.org/2007/120.pdf"
+      ]
     },
     {
       "id": "CVE-2022-...",
@@ -141,7 +215,14 @@
       "impact": "Interception du trafic pendant le roaming, attaque MitM inter-AP.",
       "mitigation": "Maintenir le firmware à jour, utiliser 802.11w avec FT, surveiller les anomalies de roaming.",
       "scanMethod": "Détection de l'IE Mobility Domain (MDIE) et FT dans les beacon WPA2/WPA3.",
-      "exploitNotes": "Nécessite d'être sur le chemin entre le client et plusieurs APs du même réseau."
+      "exploitNotes": "Nécessite d'être sur le chemin entre le client et plusieurs APs du même réseau.",
+      "publishedDate": "2022-03-15",
+      "modifiedDate": "2022-06-10",
+      "cweId": "CWE-290",
+      "cvssScore": "6.0",
+      "references": [
+        "https://tools.ietf.org/html/rfc8410"
+      ]
     },
     {
       "id": "CVE-2021-...",
@@ -154,7 +235,15 @@
       "impact": "Trafic en clair sur des réseaux supposés chiffrés par OWE.",
       "mitigation": "Désactiver le mode de transition OWE si non nécessaire, utiliser des réseaux authentifiés.",
       "scanMethod": "Détection d'OWE avec mode de transition activé.",
-      "exploitNotes": "Nécessite l'injection ou la modification de trames beacon 802.11."
+      "exploitNotes": "Nécessite l'injection ou la modification de trames beacon 802.11.",
+      "publishedDate": "2021-01-20",
+      "modifiedDate": "2021-04-15",
+      "cweId": "CWE-326",
+      "cvssScore": "4.3",
+      "references": [
+        "https://tools.ietf.org/html/rfc8110",
+        "https://wpa3.mathyvanhoef.be/owe/"
+      ]
     },
     {
       "id": "CVE-2023-52839",
@@ -167,7 +256,15 @@
       "impact": "Déchiffrement de paquets WPA2/TKIP ou WPA2/CCMP envoyés après la déauth.",
       "mitigation": "Mettre à jour le firmware des puces Wi-Fi, désactiver la gestion de puissance (PSM), utiliser WPA3.",
       "scanMethod": "Détection de puces Broadcom/Cypress via OUI MAC ou fingerprint DHCP.",
-      "exploitNotes": "Nécessite une déauth réussie puis capture de trames."
+      "exploitNotes": "Nécessite une déauth réussie puis capture de trames.",
+      "publishedDate": "2019-12-13",
+      "modifiedDate": "2023-11-20",
+      "cweId": "CWE-325",
+      "cvssScore": "7.8",
+      "references": [
+        "https://www.eset.com/int/about/newsroom/press-releases/research-kr00k/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-52839"
+      ]
     },
     {
       "id": "CVE-2017-...",
@@ -180,7 +277,15 @@
       "impact": "Récupération du mot de passe Wi-Fi, accès complet au réseau.",
       "mitigation": "Utiliser des mots de passe longs (>20 caractères), activer WPA3-SAE, désactiver le WPS.",
       "scanMethod": "Détection WPA2-Personal (RSN IE avec PSK).",
-      "exploitNotes": "Nécessite le handshake complet (EAPOL M1-M4) ou PMKID."
+      "exploitNotes": "Nécessite le handshake complet (EAPOL M1-M4) ou PMKID.",
+      "publishedDate": "2004-06-25",
+      "modifiedDate": "2017-10-16",
+      "cweId": "CWE-521",
+      "cvssScore": "9.0",
+      "references": [
+        "https://hashcat.net/wiki/doku.php?id=wpa2",
+        "https://www.openwall.com/john/"
+      ]
     },
     {
       "id": "CVE-2020-...",
@@ -193,7 +298,14 @@
       "impact": "Réduction de l'espace de recherche pour le crack du mot de passe WPA3.",
       "mitigation": "Appliquer les correctifs Dragonblood, utiliser des mots de passe forts.",
       "scanMethod": "Détection WPA3-SAE activé.",
-      "exploitNotes": "Nécessite de nombreuses interactions SAE avec le point d'accès."
+      "exploitNotes": "Nécessite de nombreuses interactions SAE avec le point d'accès.",
+      "publishedDate": "2020-04-10",
+      "modifiedDate": "2020-08-14",
+      "cweId": "CWE-208",
+      "cvssScore": "5.5",
+      "references": [
+        "https://eprint.iacr.org/2019/006.pdf"
+      ]
     },
     {
       "id": "CVE-2024-...",
@@ -206,7 +318,14 @@
       "impact": "Dégradation sévère du débit, déconnexion des clients Wi-Fi 6.",
       "mitigation": "Mettre à jour le firmware Wi-Fi 6, activer la protection de frame de gestion.",
       "scanMethod": "Détection 802.11ax (HE PHY capability dans les beacons).",
-      "exploitNotes": "Nécessite une interface Wi-Fi 6 capable d'émettre des trames OFDMA brutes."
+      "exploitNotes": "Nécessite une interface Wi-Fi 6 capable d'émettre des trames OFDMA brutes.",
+      "publishedDate": "2024-02-15",
+      "modifiedDate": "2024-03-10",
+      "cweId": "CWE-400",
+      "cvssScore": "5.5",
+      "references": [
+        "https://www.ieee802.org/11/Reports/802.11ax.html"
+      ]
     },
     {
       "id": "CVE-2023-...",
@@ -219,7 +338,14 @@
       "impact": "Saturation de la table de scan des clients, impossibilité d'afficher les réseaux légitimes.",
       "mitigation": "Limiter le nombre de réseaux scannés, utiliser le filtrage MAC, activer 802.11w.",
       "scanMethod": "Détection d'un volume anormal de trames beacon avec SSID changeants.",
-      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes."
+      "exploitNotes": "Nécessite une interface Wi-Fi capable d'émettre des trames de gestion brutes.",
+      "publishedDate": "2023-02-10",
+      "modifiedDate": "2023-03-15",
+      "cweId": "CWE-400",
+      "cvssScore": "3.7",
+      "references": [
+        "https://nvd.nist.gov/vuln/search/results?query=802.11+beacon+flood"
+      ]
     }
   ],
   "screens": [

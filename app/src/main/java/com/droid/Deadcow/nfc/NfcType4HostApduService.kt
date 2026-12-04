@@ -21,13 +21,21 @@ class NfcType4HostApduService : HostApduService() {
                 SW_OK
             }
             commandApdu.startsWith(SELECT_NDEF_FILE) -> {
-                val url = if (NfcAudioSpoofState.isActive.value) {
-                    NfcAudioSpoofState.spoofUrl.value ?: "https://example.com"
+                val ndefMessage = if (NfcAudioSpoofState.isActive.value) {
+                    // Spoof mode: build a URI NDEF from the spoof URL
+                    val url = NfcAudioSpoofState.spoofUrl.value ?: "https://example.com"
+                    buildUriNdefMessage(url)
                 } else {
+                    // Normal emulation mode: use stored NDEF message
                     val tag = NfcTagEmulationStore.getActiveTag(this)
-                    tag?.url?.takeIf { it.isNotBlank() } ?: "https://example.com"
+                    if (tag != null && tag.ndefMessageHex.isNotBlank()) {
+                        hexToBytes(tag.ndefMessageHex)
+                    } else {
+                        // Fallback to a simple URI record
+                        buildUriNdefMessage("https://example.com")
+                    }
                 }
-                selectedFile = buildNdefFile(url)
+                selectedFile = buildNdefFile(ndefMessage)
                 SW_OK
             }
             isReadBinary(commandApdu) -> {
@@ -44,19 +52,21 @@ class NfcType4HostApduService : HostApduService() {
 
     private fun readBinary(apdu: ByteArray): ByteArray {
         val file = selectedFile ?: run {
-            val url = if (NfcAudioSpoofState.isActive.value) {
-                NfcAudioSpoofState.spoofUrl.value ?: "https://example.com"
+            val ndefMessage = if (NfcAudioSpoofState.isActive.value) {
+                val url = NfcAudioSpoofState.spoofUrl.value ?: "https://example.com"
+                buildUriNdefMessage(url)
             } else {
                 val tag = NfcTagEmulationStore.getActiveTag(this)
-                tag?.url?.takeIf { it.isNotBlank() } ?: "https://example.com"
+                if (tag != null && tag.ndefMessageHex.isNotBlank()) {
+                    hexToBytes(tag.ndefMessageHex)
+                } else {
+                    buildUriNdefMessage("https://example.com")
+                }
             }
-            buildNdefFile(url)
+            buildNdefFile(ndefMessage)
         }
 
-
         val offset = ((apdu[2].toInt() and 0xFF) shl 8) or (apdu[3].toInt() and 0xFF)
-
-
         val le = if (apdu.size >= 5) apdu[4].toInt() and 0xFF else 0
         val requested = if (le == 0) 256 else le
 
@@ -69,8 +79,7 @@ class NfcType4HostApduService : HostApduService() {
         return payload + SW_OK
     }
 
-    private fun buildNdefFile(url: String): ByteArray {
-        val ndefMessage = buildUriNdefMessage(url)
+    private fun buildNdefFile(ndefMessage: ByteArray): ByteArray {
         val nlen = byteArrayOf(
             ((ndefMessage.size shr 8) and 0xFF).toByte(),
             (ndefMessage.size and 0xFF).toByte()
@@ -88,7 +97,6 @@ class NfcType4HostApduService : HostApduService() {
         }
         val uriPayload = byteArrayOf(prefixCode) + rest.toByteArray(StandardCharsets.UTF_8)
 
-
         val isShort = uriPayload.size <= 255
         val header = if (isShort) {
             byteArrayOf(0xD1.toByte(), 0x01.toByte(), uriPayload.size.toByte(), 0x55.toByte())
@@ -103,6 +111,11 @@ class NfcType4HostApduService : HostApduService() {
             )
         }
         return header + uriPayload
+    }
+
+    private fun hexToBytes(hex: String): ByteArray {
+        val cleanHex = hex.replace(" ", "").replace(":", "").lowercase()
+        return (0 until cleanHex.length step 2).map { index -> cleanHex.substring(index, index + 2).toInt(16).toByte() }.toByteArray()
     }
 
     private fun isReadBinary(apdu: ByteArray): Boolean {

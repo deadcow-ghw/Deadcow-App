@@ -43,6 +43,7 @@ import com.droid.Deadcow.nfc.EmulatedNfcTag
 import com.droid.Deadcow.nfc.NFC_TROLLS
 import com.droid.Deadcow.nfc.NfcTagEmulationStore
 import com.droid.Deadcow.nfc.NfcTroll
+import com.droid.Deadcow.nfc.ui.buildUriNdefHex
 
 import androidx.compose.ui.res.stringResource
 import com.droid.Deadcow.R
@@ -81,7 +82,9 @@ fun NfcTrollsScreen(navController: NavController) {
                             val emulatedTag = EmulatedNfcTag(
                                 id = System.currentTimeMillis(),
                                 name = troll.name,
-                                url = troll.url
+                                ndefMessageHex = buildUriNdefHex(troll.url),
+                                url = troll.url,
+                                typeLabel = "Lien Web"
                             )
                             NfcTagEmulationStore.setActiveTag(context, emulatedTag)
                             navController.navigate("other/nfc_emulator_run/${emulatedTag.id}")

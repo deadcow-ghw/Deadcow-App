@@ -4,6 +4,9 @@ import com.droid.Deadcow.DeadcowIconButton
 
 import android.app.Activity
 import android.app.PendingIntent
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.nfc.NfcAdapter
@@ -23,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.RotateRight
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Key
@@ -78,6 +82,7 @@ import com.droid.Deadcow.nfc.NfcTagEmulationStore
 import com.droid.Deadcow.nfc.NfcViewModel
 import com.droid.Deadcow.nfc.RootNfcHelper
 import com.droid.Deadcow.nfc.db.NfcScanEntity
+import java.nio.charset.StandardCharsets
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -493,16 +498,28 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                     if (!link.isNullOrBlank()) {
                         item {
                             SectionCard(title = stringResource(R.string.nfc_section_link)) {
-                                Text(
-                                    text = link,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = accent,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { uriHandler.openUri(link) }
-                                        .padding(vertical = 6.dp)
-                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = link,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = accent,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(vertical = 6.dp)
+                                    )
+                                    IconButton(onClick = {
+                                        context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                                            .apply {
+                                                if (this is android.content.ClipboardManager) {
+                                                    setPrimaryClip(android.content.ClipData.newPlainText("NFC Link", link))
+                                                }
+                                            }
+                                    }) {
+                                        Icon(Icons.Default.ContentCopy, contentDescription = "Copier le lien")
+                                    }
+                                }
                             }
                         }
                     }
@@ -560,16 +577,20 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                 com.droid.Deadcow.AccentButton(
                     onClick = {
                         val name = emulationName.trim().ifBlank { "Copie du badge" }
-                        val url = buildEmulationUrl(scan)
-                        val tags = NfcTagEmulationStore.loadTags(context)
-                        val copy = EmulatedNfcTag(
-                            id = System.currentTimeMillis(),
-                            name = name,
-                            url = url
-                        )
-                        NfcTagEmulationStore.saveTags(context, listOf(copy) + tags)
-                        showCopyDialog = false
-                        showSavedDialog = true
+                        val ndefHex = buildEmulationNdefHex(scan)
+                        val typeLabel = getTypeLabel(scan!!)
+                        if (ndefHex != null) {
+                            val tags = NfcTagEmulationStore.loadTags(context)
+                            val copy = EmulatedNfcTag(
+                                id = System.currentTimeMillis(),
+                                name = name,
+                                ndefMessageHex = ndefHex,
+                                typeLabel = typeLabel
+                            )
+                            NfcTagEmulationStore.saveTags(context, listOf(copy) + tags)
+                            showCopyDialog = false
+                            showSavedDialog = true
+                        }
                     }
                 ) { Text(stringResource(R.string.save)) }
             },
@@ -718,6 +739,8 @@ private fun extractFirstUrl(content: String?): String? {
 }
 
 private fun isEmulationSupported(scan: NfcScanEntity): Boolean {
+    // Support all tag types that have NDEF data or are known emulatable types
+    val hasNdef = scan.ndefHex != null && scan.ndefHex!!.isNotBlank()
     val allText = listOf(
         scan.type,
         scan.techListCsv,
@@ -737,15 +760,75 @@ private fun isEmulationSupported(scan: NfcScanEntity): Boolean {
         "emv contactless",
         "desfire",
         "isodep",
+        "mifare",
+        "ntag",
+        "ultralight",
+        "felica",
     )
-    return scan.emvDetected || markers.any { allText.contains(it) }
+    return hasNdef || scan.emvDetected || markers.any { allText.contains(it) }
 }
 
-private fun buildEmulationUrl(scan: NfcScanEntity?): String {
-    val fromTag = extractFirstUrl(scan?.ndefContent)
-    if(!fromTag.isNullOrBlank()) return fromTag
+private fun buildEmulationNdefHex(scan: NfcScanEntity?): String? {
+    // Use the raw NDEF hex from the scan if available
+    scan?.ndefHex?.takeIf { it.isNotBlank() }?.let { return it }
+    // Fallback: build a URI record from the NDEF content if it's a URL
+    val url = extractFirstUrl(scan?.ndefContent)
+    if (!url.isNullOrBlank()) {
+        return buildUriNdefHex(url!!)
+    }
+    // Fallback: create a simple text record with UID
     val uid = scan?.uidHex?.replace(" ", "")?.lowercase(Locale.getDefault()).orEmpty().ifBlank { "unknown" }
-    return "https://Deadcow.tag/$uid"
+    return buildTextNdefHex("Deadcow NFC Tag: $uid")
+}
+
+internal fun buildUriNdefHex(url: String): String {
+    val (prefixCode, rest) = when {
+        url.startsWith("http://www.") -> 0x01.toByte() to url.removePrefix("http://www.")
+        url.startsWith("https://www.") -> 0x02.toByte() to url.removePrefix("https://www.")
+        url.startsWith("http://") -> 0x03.toByte() to url.removePrefix("http://")
+        url.startsWith("https://") -> 0x04.toByte() to url.removePrefix("https://")
+        else -> 0x00.toByte() to url
+    }
+    val uriPayload = byteArrayOf(prefixCode) + rest.toByteArray(StandardCharsets.UTF_8)
+
+    val isShort = uriPayload.size <= 255
+    val header = if (isShort) {
+        byteArrayOf(0xD1.toByte(), 0x01.toByte(), uriPayload.size.toByte(), 0x55.toByte())
+    } else {
+        byteArrayOf(
+            0xC1.toByte(), 0x01.toByte(),
+            ((uriPayload.size shr 24) and 0xFF).toByte(),
+            ((uriPayload.size shr 16) and 0xFF).toByte(),
+            ((uriPayload.size shr 8) and 0xFF).toByte(),
+            (uriPayload.size and 0xFF).toByte(),
+            0x55.toByte()
+        )
+    }
+    return (header + uriPayload).joinToString(" ") { "%02X".format(it) }
+}
+
+private fun buildTextNdefHex(text: String): String {
+    val textBytes = text.toByteArray(StandardCharsets.UTF_8)
+    val langCode = "en".toByteArray(StandardCharsets.UTF_8)
+    val payload = byteArrayOf(
+        0x02.toByte(), // Text record, UTF-8, lang code length = 2
+        langCode.size.toByte()
+    ) + langCode + textBytes
+
+    val isShort = payload.size <= 255
+    val header = if (isShort) {
+        byteArrayOf(0xD1.toByte(), 0x01.toByte(), payload.size.toByte(), 0x54.toByte()) // 0x54 = 'T' for Text
+    } else {
+        byteArrayOf(
+            0xC1.toByte(), 0x01.toByte(),
+            ((payload.size shr 24) and 0xFF).toByte(),
+            ((payload.size shr 16) and 0xFF).toByte(),
+            ((payload.size shr 8) and 0xFF).toByte(),
+            (payload.size and 0xFF).toByte(),
+            0x54.toByte()
+        )
+    }
+    return (header + payload).joinToString(" ") { "%02X".format(it) }
 }
 
 

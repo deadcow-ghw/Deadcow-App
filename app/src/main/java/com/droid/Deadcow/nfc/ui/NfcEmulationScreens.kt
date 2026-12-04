@@ -74,6 +74,7 @@ import com.droid.Deadcow.nfc.EmulatedNfcTag
 import com.droid.Deadcow.nfc.NfcTagEmulationStore
 import com.droid.Deadcow.nfc.NfcType4HostApduService
 import com.droid.Deadcow.nfc.RootNfcHelper
+import com.droid.Deadcow.nfc.ui.buildUriNdefHex
 import java.net.URI
 import kotlinx.coroutines.withContext
 
@@ -224,7 +225,9 @@ fun NfcTagEmulationListScreen(navController: NavController) {
                             EmulatedNfcTag(
                                 id = System.currentTimeMillis(),
                                 name = fixedName,
+                                ndefMessageHex = buildUriNdefHex(fixedUrl),
                                 url = fixedUrl,
+                                typeLabel = "Lien Web"
                             )
                         ) + tags
                         tags = updated
