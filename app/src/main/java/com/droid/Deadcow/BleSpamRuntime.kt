@@ -138,20 +138,12 @@ object BleSpamRuntime {
         spammers[key] = spammer
         spammer.start()
         _spammingStates.value = _spammingStates.value.toMutableMap().apply { this[key] = true }
-        runCatching {
-            val label = "${key.first.name}${key.second?.let { " ($it)" } ?: ""}"
-            DeadcowDiscordLogger.logBleSpamStarted(appContext, label, _bleDelay.value)
-        }
     }
 
     private fun stopKey(key: Pair<SpamType, Any?>) {
         spammers[key]?.stop()
         spammers.remove(key)
         _spammingStates.value = _spammingStates.value.toMutableMap().apply { this[key] = false }
-        runCatching {
-            val label = "${key.first.name}${key.second?.let { " ($it)" } ?: ""}"
-            DeadcowDiscordLogger.logBleSpamStopped(appContext, label)
-        }
     }
 
     private fun createSpammer(type: SpamType, subtype: Any?): Spammer? {
@@ -199,9 +191,6 @@ object BleSpamRuntime {
         val items = buildAllBleItems(appContext ?: return)
         if (items.isEmpty()) return
         _kitchenSinkActive.value = true
-        runCatching {
-            DeadcowDiscordLogger.logBleSpamStarted(appContext, "KITCHEN SINK (Tous les modes combinés)", _bleDelay.value)
-        }
         kitchenSinkJob = scope.launch {
             while (true) {
                 val item = items.random()
@@ -217,9 +206,6 @@ object BleSpamRuntime {
         kitchenSinkJob?.cancel()
         kitchenSinkJob = null
         _kitchenSinkActive.value = false
-        runCatching {
-            DeadcowDiscordLogger.logBleSpamStopped(appContext, "KITCHEN SINK (Tous les modes combinés)")
-        }
     }
 
     private fun updateNotification() {

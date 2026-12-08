@@ -120,8 +120,6 @@ import com.droid.Deadcow.network.WifiCvePentestScreen
 import com.droid.Deadcow.network.WifiConnectScreen
 import com.droid.Deadcow.network.WifiCveListScreen
 import com.droid.Deadcow.network.WifiCveResultsScreen
-import com.droid.Deadcow.network.AndroidCrashScreen
-import com.droid.Deadcow.network.WifiGeneratorScreen
 import com.droid.Deadcow.qr.*
 import com.droid.Deadcow.tvcast.SmartTvCastScreen
 import com.droid.Deadcow.ui.theme.ExpressiveShapes
@@ -1098,9 +1096,6 @@ fun MainScreen(
                 onDismiss = {
                     spamViewModel.completeWelcomeDialog()
                 },
-                onDiscord = {
-                    runCatching { uriHandler.openUri("https://discord.gg/cdcleak") }
-                },
                 onSupport = {
                     runCatching { uriHandler.openUri("https://github.com/zitk9/Deadcow-App") }
                 }
@@ -1371,16 +1366,12 @@ fun MainScaffold(
             composable("other/my_cam") { MyCamScreen(screenNavController) }
             composable("wifi_print") { WifiPrintScreen(screenNavController) }
             composable("other/wifi_print") { WifiPrintScreen(screenNavController) }
-            composable("wifi_generator") { WifiGeneratorScreen(screenNavController) }
-            composable("other/wifi_generator") { WifiGeneratorScreen(screenNavController) }
             composable("wifi_cve") { WifiCvePentestScreen(screenNavController) }
             composable("other/wifi_cve") { WifiCvePentestScreen(screenNavController) }
             composable("other/wifi_cve_cve_list") { WifiCveListScreen(screenNavController) }
             composable("other/wifi_cve_results") { WifiCveResultsScreen(screenNavController) }
             composable("wifi_connect") { WifiConnectScreen(screenNavController) }
             composable("other/wifi_connect") { WifiConnectScreen(screenNavController) }
-            composable("android_crash") { AndroidCrashScreen(screenNavController) }
-            composable("other/android_crash") { AndroidCrashScreen(screenNavController) }
             composable("smarttv_cast") { SmartTvCastScreen(screenNavController) }
             composable("other/smarttv_cast") { SmartTvCastScreen(screenNavController) }
 
@@ -3228,7 +3219,6 @@ fun LevelUpAnimation(modifier: Modifier = Modifier) {
 @Composable
 fun WelcomeDialog(
     onDismiss: () -> Unit,
-    onDiscord: () -> Unit,
     onSupport: () -> Unit
 ) {
     val primaryColor = MaterialTheme.colorScheme.primary
@@ -3307,32 +3297,6 @@ fun WelcomeDialog(
                     .padding(horizontal = 2.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Bouton Discord Officiel (Blurple / Highlighted)
-                Button(
-                    onClick = onDiscord,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF5865F2),
-                        contentColor = Color.White
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_discord),
-                        contentDescription = "Discord",
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "discord.gg/cdcleak",
-                        fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                }
-
                 // Bouton GitHub & Assistance
                 OutlinedButton(
                     onClick = onSupport,
@@ -3443,8 +3407,6 @@ fun SettingsScreen(spamViewModel: SpamViewModel, DeadcowViewModel: DeadcowViewMo
     var showAuthDialog by remember { mutableStateOf(false) }
     var showChangelogDialog by remember { mutableStateOf(false) }
     var showLeaderboardDialog by remember { mutableStateOf(false) }
-    var discordWebhookEnabled by remember { mutableStateOf(DeadcowDiscordLogger.isWebhookEnabled(context)) }
-    var isSendingDiscordTest by remember { mutableStateOf(false) }
 
     val appVersion = remember {
         runCatching {
@@ -4262,78 +4224,6 @@ fun SettingsScreen(spamViewModel: SpamViewModel, DeadcowViewModel: DeadcowViewMo
                                 }
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                        }
-                    }
-                }
-            }
-
-            item {
-                Text(
-                    text = "Logs & Webhook Discord",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = accentColor,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)
-                )
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                    shape = RoundedCornerShape(28.dp)
-                ) {
-                    Column {
-                        SettingsItem {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_discord),
-                                contentDescription = null,
-                                tint = accentColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text("Alertes & Logs Discord", style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    text = if (discordWebhookEnabled) "Actif • Notification à chaque événement" else "Désactivé",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (discordWebhookEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Switch(
-                                checked = discordWebhookEnabled,
-                                onCheckedChange = { enabled ->
-                                    discordWebhookEnabled = enabled
-                                    DeadcowDiscordLogger.setWebhookEnabled(context, enabled)
-                                }
-                            )
-                        }
-                        MaterialDivider()
-                        SettingsItem(onClick = {
-                            if (!discordWebhookEnabled) {
-                                Toast.makeText(context, "Activez d'abord les logs Discord ci-dessus", Toast.LENGTH_SHORT).show()
-                                return@SettingsItem
-                            }
-                            if (isSendingDiscordTest) return@SettingsItem
-                            isSendingDiscordTest = true
-                            DeadcowDiscordLogger.sendTestNotification(context) { success, msg ->
-                                isSendingDiscordTest = false
-                                Toast.makeText(context, msg ?: (if (success) "Test réussi !" else "Échec"), Toast.LENGTH_SHORT).show()
-                            }
-                        }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.Send,
-                                contentDescription = null,
-                                tint = accentColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text("Envoyer une alerte de test", style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    text = if (isSendingDiscordTest) "Envoi en cours vers Discord..." else "Vérifier la réception sur votre serveur",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

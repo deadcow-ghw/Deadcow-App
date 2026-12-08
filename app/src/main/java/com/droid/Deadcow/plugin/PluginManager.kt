@@ -113,14 +113,6 @@ object PluginManager {
                 _safeMode.value = true
                 _safeModeNotice.value = true
             }
-            runCatching {
-                com.droid.Deadcow.DeadcowDiscordLogger.logPluginEvent(
-                    context,
-                    "SAFE_MODE",
-                    "Activation du Safe Mode suite à un crash",
-                    crashLog
-                )
-            }
         }
     }
 

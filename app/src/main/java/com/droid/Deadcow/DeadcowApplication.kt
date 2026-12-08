@@ -19,7 +19,6 @@ class DeadcowApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-        DeadcowDiscordLogger.init(this)
         DeadcowBackupManager.autoRestoreIfEmpty(this)
         PluginDownloadPolicy.initialize(this)
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
@@ -34,7 +33,6 @@ class DeadcowApplication : Application() {
                 append(android.util.Log.getStackTraceString(throwable))
             }
             runCatching { java.io.File(filesDir, "crash_stack.txt").writeText(log) }
-            runCatching { DeadcowDiscordLogger.logAppCrash(this, thread, throwable) }
             if (PluginManager.hasRunningPlugins()) {
                 PluginManager.activateSafeModeFromCrash(this, log)
             }
@@ -44,9 +42,7 @@ class DeadcowApplication : Application() {
             PluginManager.initialize(this)
         } catch (t: Throwable) {
             android.util.Log.e("DeadcowApplication", "Plugin init failed", t)
-            runCatching { DeadcowDiscordLogger.logPluginEvent(this, "Initialisation", "Échec d'initialisation", t.message) }
         }
-        runCatching { DeadcowDiscordLogger.logAppStartup(this) }
     }
 }
 

@@ -871,8 +871,7 @@ Sous licence GNU GPL.</string>
     <string name="lan_scanner_log_audit_wps">Vérification de l\'état WPS...</string>
     <string name="lan_scanner_log_audit_warn_wps">AVERTISSEMENT : WPS V1 activé</string>
     <string name="welcome_dialog_title">Bienvenue sur Deadcow Tool</string>
-    <string name="welcome_dialog_text">Votre Deadcow a atteint le Niveau 1 !\n\nDeadcow Tool est une application Android gratuite pour le pentest mobile sans aucun droit root requis.\n\nRejoignez notre communauté sur Discord pour le support, les annonces et les releases exclusives !</string>
-    <string name="welcome_dialog_btn_discord">Rejoindre Discord (cdcleak)</string>
+    <string name="welcome_dialog_text">Votre Deadcow a atteint le Niveau 1 !\n\nDeadcow Tool est une application Android gratuite pour le pentest mobile sans aucun droit root requis.</string>
     <string name="welcome_dialog_btn_tg">Abonnez-vous à TG</string>
     <string name="welcome_dialog_btn_support">GitHub &amp; Assistance</string>
     <string name="welcome_dialog_btn_ok">Accéder à Deadcow Tool</string>
@@ -1122,11 +1121,4 @@ Sous licence GNU GPL.</string>
     <string name="wifi_cve_desc">Audit de failles Wi-Fi réelles (KRACK, Dragonblood, FragAttacks, WPS, PMKID, Rogue AP, Deauth…)</string>
     <string name="wifi_cve_need_perms">Autorisations Wi-Fi requises</string>
     <string name="wifi_cve_need_perms_desc">Deadcow a besoin d\'accéder aux réseaux Wi-Fi et de modifier l\'état du Wi-Fi pour effectuer les audits CVE.</string>
-
-    <!-- Android Crash -->
-    <string name="android_crash_title">Crash Android</string>
-    <string name="android_crash_desc">Declencher un crash Android (test de robustesse / exploitation)</string>
-    <string name="android_crash_soft">Crash Soft</string>
-    <string name="android_crash_hard">Crash Hard</string>
-    <string name="android_crash_injected">Crash injecté</string>
 </resources>

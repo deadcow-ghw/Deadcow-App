@@ -935,8 +935,7 @@
     <string name="lan_scanner_log_audit_warn_wps">ВНИМАНИЕ: WPS V1 включен</string>
     <string name="brand_unknown">Неизвестно</string>
     <string name="welcome_dialog_title">Добро пожаловать в Deadcow Tool</string>
-    <string name="welcome_dialog_text">Ваш Deadcow получил уровень 1 !\n\nDeadcow Tool - бесплатное приложение для мобильного пентестинга без root-прав.\n\nПрисоединяйтесь к нашему Discord (cdcleak) для поддержки и обновлений!</string>
-    <string name="welcome_dialog_btn_discord">Discord (cdcleak)</string>
+    <string name="welcome_dialog_text">Ваш Deadcow получил уровень 1 !\n\nDeadcow Tool - бесплатное приложение для мобильного пентестинга без root-прав.</string>
     <string name="welcome_dialog_btn_tg">Подписаться на TG</string>
     <string name="welcome_dialog_btn_support">GitHub</string>
     <string name="welcome_dialog_btn_ok">Открыть Deadcow Tool</string>
@@ -1125,11 +1124,4 @@
     <string name="other_ble_spam_desc">Спам запросами сопряжения Apple, Android, Windows, Samsung</string>
     <string name="other_bond_spam_desc">Запрос сопряжения Bluetooth Classic (Bond flood)</string>
     <string name="ble_swift_pair_windows">Swift Pair на Windows</string>
-
-    <!-- Android Crash -->
-    <string name="android_crash_title">Android Crash</string>
-    <string name="android_crash_desc">Запустить сбой Android (тестирование устойчивости / эксплуатация)</string>
-    <string name="android_crash_soft">Мягкий краш</string>
-    <string name="android_crash_hard">Жесткий краш</string>
-    <string name="android_crash_injected">Сбой инжектирован</string>
 </resources>

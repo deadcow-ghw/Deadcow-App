@@ -177,28 +177,15 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                runCatching {
-                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
-                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
-                }
+                // Level up tracked locally
             }
 
             when (deed) {
-                DolphinDeed.BadUsbPlayScript -> runCatching {
-                    DeadcowDiscordLogger.logBadUsbExecution(appContext, "Script USB DuckyScript", "USB-HID")
-                }
-                DolphinDeed.NfcReadSuccess -> runCatching {
-                    DeadcowDiscordLogger.logNfcAction(appContext, "Lecture NFC Réussie", "Tag NFC capturé")
-                }
-                DolphinDeed.NfcEmulate -> runCatching {
-                    DeadcowDiscordLogger.logNfcAction(appContext, "Émulation NFC", "Émulation de carte HCE active")
-                }
-                DolphinDeed.IrSend -> runCatching {
-                    DeadcowDiscordLogger.logIrTransmit(appContext, "Télécommande Universelle", "Infrarouge")
-                }
-                DolphinDeed.WifiBruteSuccess -> runCatching {
-                    DeadcowDiscordLogger.logWifiHotspot(appContext, "SUCCESS", "Clé ou Poignée de main capturée", 6, "WPA2")
-                }
+                DolphinDeed.BadUsbPlayScript -> {}
+                DolphinDeed.NfcReadSuccess -> {}
+                DolphinDeed.NfcEmulate -> {}
+                DolphinDeed.IrSend -> {}
+                DolphinDeed.WifiBruteSuccess -> {}
                 else -> {}
             }
 
@@ -232,10 +219,7 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                runCatching {
-                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
-                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
-                }
+                // Level up tracked locally
             }
             DeadcowBackupManager.autoBackup(appContext)
         }
@@ -267,10 +251,7 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                runCatching {
-                    val tier = DeadcowRankTier.entries.findLast { nextIcounter >= it.minScore } ?: DeadcowRankTier.NEOPHYTE
-                    DeadcowDiscordLogger.logLevelUp(appContext, newAppLevel, tier.title, nextIcounter)
-                }
+                // Level up tracked locally
             }
             DeadcowBackupManager.autoBackup(appContext)
         }
