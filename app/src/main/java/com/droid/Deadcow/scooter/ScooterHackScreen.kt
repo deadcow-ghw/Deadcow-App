@@ -316,7 +316,7 @@ private fun ScooterDeviceCard(
                     modifier = Modifier.size(36.dp)
                 ) {
                     Text(
-                        text = "✏️",
+                        text = "",
                         style = MaterialTheme.typography.bodyLarge,
                         color = accent,
                         modifier = Modifier.size(20.dp)

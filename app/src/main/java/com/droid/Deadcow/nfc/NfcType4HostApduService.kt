@@ -22,16 +22,13 @@ class NfcType4HostApduService : HostApduService() {
             }
             commandApdu.startsWith(SELECT_NDEF_FILE) -> {
                 val ndefMessage = if (NfcAudioSpoofState.isActive.value) {
-                    // Spoof mode: build a URI NDEF from the spoof URL
                     val url = NfcAudioSpoofState.spoofUrl.value ?: "https://example.com"
                     buildUriNdefMessage(url)
                 } else {
-                    // Normal emulation mode: use stored NDEF message
                     val tag = NfcTagEmulationStore.getActiveTag(this)
                     if (tag != null && tag.ndefMessageHex.isNotBlank()) {
                         hexToBytes(tag.ndefMessageHex)
                     } else {
-                        // Fallback to a simple URI record
                         buildUriNdefMessage("https://example.com")
                     }
                 }

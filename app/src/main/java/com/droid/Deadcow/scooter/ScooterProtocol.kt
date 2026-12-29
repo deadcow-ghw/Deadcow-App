@@ -4,16 +4,13 @@ import java.util.UUID
 
 object ScooterProtocol {
 
-    // ── Services & caractéristiques BLE universels (UART / Nordic) ──
     val SERVICE_UUID: UUID = UUID.fromString("6e400001-b5a3-f393-e0a9-e50e24dcca9e")
     val WRITE_UUID: UUID = UUID.fromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e")
     val NOTIFY_UUID: UUID = UUID.fromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e")
 
-    // ── Identifiants constructeurs ──
     const val NINEBOT_MANUFACTURER_ID = 0x424E
     const val XIAOMI_MANUFACTURER_ID = 0x006C
 
-    // ── Protocoles supportés ──
     enum class Protocol {
         XIAOMI_M365_PRO,   // Xiaomi M365 / Pro / 1S / Essential
         NINEBOT_MAX_G30,   // Ninebot Max G30 / G30P / G30LP
@@ -22,10 +19,8 @@ object ScooterProtocol {
         UNKNOWN
     }
 
-    // ── État du véhicule ──
     var detectedProtocol: Protocol = Protocol.UNKNOWN
 
-    // ── Commandes directes Ninebot / Xiaomi UART (0x55 0xAA) ──
     val COMMAND_LOCK = byteArrayOf(0x55, 0xAA.toByte(), 0x03, 0x20, 0x01, 0x71, 0x01, 0x69.toByte(), 0xFF.toByte())
     val COMMAND_UNLOCK = byteArrayOf(0x55, 0xAA.toByte(), 0x03, 0x20, 0x01, 0x71, 0x00, 0x6A.toByte(), 0xFF.toByte())
     val COMMAND_BEEP = byteArrayOf(0x55, 0xAA.toByte(), 0x03, 0x20, 0x01, 0x72, 0x01, 0x68.toByte(), 0xFF.toByte())
@@ -34,7 +29,6 @@ object ScooterProtocol {
     val COMMAND_QUERY_BATTERY = byteArrayOf(0x55, 0xAA.toByte(), 0x01, 0x20, 0x01, 0x1B, 0xC2.toByte(), 0xFF.toByte())
     val COMMAND_QUERY_SPEED = byteArrayOf(0x55, 0xAA.toByte(), 0x01, 0x20, 0x01, 0x1C, 0xC1.toByte(), 0xFF.toByte())
 
-    // ── Vitesse prédéfinies ──
     val COMMAND_SPEED_15 = buildSpeedCommand(15)   // Éco
     val COMMAND_SPEED_25 = buildSpeedCommand(25)   // Standard
     val COMMAND_SPEED_30 = buildSpeedCommand(30)   // Sport
@@ -42,26 +36,21 @@ object ScooterProtocol {
     val COMMAND_SPEED_60 = buildSpeedCommand(60)   // Hyper
     val COMMAND_SPEED_100 = buildSpeedCommand(100) // Débridage max
 
-    // ── Firmware Tuning Payloads ──
     val PAYLOAD_MAX_2G = byteArrayOf(0x55, 0xAB.toByte(), 0x4D, 0x41, 0x58, 0x32, 0x53, 0x63, 0x6F, 0x6F, 0x74, 0x65, 0x72, 0x5F, 0x31)
     val PAYLOAD_F2 = byteArrayOf(0x55, 0xAB.toByte(), 0x46, 0x32, 0x53, 0x63, 0x6F, 0x6F, 0x74, 0x65, 0x72, 0x5F, 0x31)
     val PAYLOAD_GEN_1 = byteArrayOf(0x5A, 0xA5.toByte(), 0x00, 0x4B, 0x48, 0x94.toByte(), 0xE3.toByte(), 0x3A, 0x91.toByte(), 0xE0.toByte(), 0x32, 0x7E, 0xC2.toByte())
     val PAYLOAD_GEN_2 = byteArrayOf(0x5A, 0xA5.toByte(), 0x00, 0x4B, 0x48, 0x94.toByte(), 0xE3.toByte(), 0x3A, 0x91.toByte(), 0xE0.toByte(), 0x43, 0x3E, 0xC2.toByte())
     val PAYLOAD_GEN_3 = byteArrayOf(0x5A, 0xA5.toByte(), 0x00, 0x4B, 0x48, 0x94.toByte(), 0xE3.toByte(), 0x3A, 0x91.toByte(), 0xE0.toByte(), 0x42, 0x7E, 0xC4.toByte())
 
-    // ── Commandes spécifiques protocoles ──
-    // Xiaomi M365 : désactivation limitation de vitesse (CRC inclus)
     val PAYLOAD_XIAOMI_UNLOCK_20KM = byteArrayOf(0xA5.toByte(), 0x5A.toByte(), 0x04.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0xA9.toByte())
     val PAYLOAD_XIAOMI_UNLOCK_25KM = byteArrayOf(0xA5.toByte(), 0x5A.toByte(), 0x05.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0xAA.toByte())
     val PAYLOAD_XIAOMI_UNLOCK_30KM = byteArrayOf(0xA5.toByte(), 0x5A.toByte(), 0x06.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0xAB.toByte())
     val PAYLOAD_XIAOMI_CRUISE_ON = byteArrayOf(0xA5.toByte(), 0x5A.toByte(), 0x02.toByte(), 0x01.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0xA8.toByte())
     val PAYLOAD_XIAOMI_CRUISE_OFF = byteArrayOf(0xA5.toByte(), 0x5A.toByte(), 0x02.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0x00.toByte(), 0xA7.toByte())
 
-    // Ninebot G30 : débridage via manufacturer data
     val PAYLOAD_NINEBOT_DEBRIDGE = byteArrayOf(0x55, 0xAA.toByte(), 0x07, 0x20, 0x01, 0x7E, 0x00, 0x00, 0x00, 0x41.toByte(), 0xFF.toByte())
     val PAYLOAD_NINEBOT_SPEED_40 = byteArrayOf(0x55, 0xAA.toByte(), 0x04, 0x20, 0x01, 0x7C, 0x28, 0x00, 0x36.toByte(), 0xFF.toByte())
 
-    // ── Construction commande de vitesse générique ──
     fun buildSpeedCommand(speedKmh: Int): ByteArray {
         val clamped = speedKmh.coerceIn(10, 100)
         val len = 0x04
@@ -88,7 +77,6 @@ object ScooterProtocol {
         )
     }
 
-    // ── Détection automatique du protocole à partir d'un résultat de scan ──
     fun detectProtocol(name: String?, manufacturerId: Int?, serviceUuids: List<UUID>?): Protocol {
         val lc = (name ?: "").lowercase()
         when {
@@ -104,7 +92,6 @@ object ScooterProtocol {
         return detectedProtocol
     }
 
-    // ── Sélection du payload de vitesse optimal selon le protocole ──
     fun speedPayload(speedKmh: Int, protocol: Protocol): ByteArray {
         return when (protocol) {
             Protocol.XIAOMI_M365_PRO -> when {

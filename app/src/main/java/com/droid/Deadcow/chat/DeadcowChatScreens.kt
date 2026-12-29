@@ -909,7 +909,6 @@ fun DeadcowChatConversationScreen(
 
     LaunchedEffect(Unit) {
         chatManager.setMessageHandler(userId) { msg ->
-            // Les messages entrants sont déjà ajoutés à GlobalChatData par le gestionnaire BLE
         }
     }
 

@@ -133,21 +133,21 @@ fun WifiConnectScreen(navController: NavController) {
                             connecting.value = false
                             connectStatus.value = if (success) {
                                 savedNetworks.value.add(targetSsid)
-                                "✅ Connecté à $targetSsid"
+                                " Connecté à $targetSsid"
                             } else {
-                                "❌ Échec de la connexion à $targetSsid"
+                                " Échec de la connexion à $targetSsid"
                             }
                         }
                     } else {
                         withContext(Dispatchers.Main) {
                             connecting.value = false
-                            connectStatus.value = "❌ Impossible d'ajouter le réseau $targetSsid"
+                            connectStatus.value = " Impossible d'ajouter le réseau $targetSsid"
                         }
                     }
                 } catch (e: Exception) {
                     withContext(Dispatchers.Main) {
                         connecting.value = false
-                        connectStatus.value = "❌ Erreur : ${e.message}"
+                        connectStatus.value = " Erreur : ${e.message}"
                     }
                 }
             }
@@ -168,7 +168,6 @@ fun WifiConnectScreen(navController: NavController) {
                 onBack = { navController.popBackStack() }
             )
 
-            // Porte d'autorisation
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
@@ -182,7 +181,7 @@ fun WifiConnectScreen(navController: NavController) {
                         Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "⚠️ AUTORISATION REQUISE",
+                            text = " AUTORISATION REQUISE",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer
@@ -253,7 +252,7 @@ fun WifiConnectScreen(navController: NavController) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "⚠️ Pour changer, éditez defaultSsid et defaultPassword dans WifiConnectScreen.kt puis recompilez.",
+                        text = " Pour changer, éditez defaultSsid et defaultPassword dans WifiConnectScreen.kt puis recompilez.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -281,7 +280,7 @@ fun WifiConnectScreen(navController: NavController) {
             }
 
             connectStatus.value?.let { status ->
-                val statusColor = if (status.startsWith("✅")) Color.Green else if (status.startsWith("❌")) Color.Red else MaterialTheme.colorScheme.onSurface
+                val statusColor = if (status.startsWith("")) Color.Green else if (status.startsWith("")) Color.Red else MaterialTheme.colorScheme.onSurface
                 MaterialCard(
                     modifier = Modifier.fillMaxWidth(),
                     containerType = "low"

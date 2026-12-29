@@ -72,7 +72,6 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
             val address = result.device.address ?: return
             val scanRecord = result.scanRecord
 
-            // Ne jamais afficher d'appareils audio (écouteurs, casques, enceintes) dans la liste des trottinettes
             val category = runCatching {
                 com.droid.Deadcow.BluetoothDeviceResolver.resolve(result.device, scanRecord).category
             }.getOrNull().orEmpty()
@@ -215,7 +214,7 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
 
                 override fun onCommandResult(ok: Boolean, label: String) {
                     updateDevice(scooter.address) {
-                        it.copy(statusMessage = if (ok) "$label ✓" else "$label failed")
+                        it.copy(statusMessage = if (ok) "$label " else "$label failed")
                     }
                 }
 

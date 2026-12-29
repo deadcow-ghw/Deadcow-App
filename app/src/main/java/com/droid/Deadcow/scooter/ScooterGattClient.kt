@@ -204,7 +204,6 @@ class ScooterGattClient(
     private fun markReadyAndConnected() {
         if (ready.compareAndSet(false, true)) {
             main.post { listener.onConnected() }
-            // Query battery & telemetry status immediately
             main.postDelayed({
                 send(ScooterProtocol.COMMAND_QUERY_STATUS, "Statut", silent = true)
             }, 300)

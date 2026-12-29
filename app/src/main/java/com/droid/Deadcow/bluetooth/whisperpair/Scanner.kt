@@ -56,19 +56,16 @@ class Scanner(
         val device = result.device
         val scanRecord = result.scanRecord
 
-        // 1. Nom diffusé dans le scan record (le plus fiable pour le nom d'affichage)
         val scanRecordName = scanRecord?.deviceName
         if (scanRecordName != null && scanRecordName.isNotBlank() && scanRecordName != "Unknown") {
             return scanRecordName.trim()
         }
 
-        // 2. Nom de l'appareil Bluetooth (device.name)
         val deviceName = device.name
         if (deviceName != null && deviceName.isNotBlank() && deviceName != "Unknown" && deviceName != "Appareil inconnu") {
             return deviceName.trim()
         }
 
-        // 3. Fallback : adresse MAC formatée pour identifier l'appareil de façon unique
         val address = device.address
         if (address != null && address.isNotBlank()) {
             return "Appareil ${address.takeLast(5).replace(":", "-")}"
@@ -84,7 +81,6 @@ class Scanner(
 
         val serviceData = scanRecord.getServiceData(FAST_PAIR_SERVICE_UUID)
 
-        // Utilise la fonction robuste d'extraction du nom
         val advertisedName = extractDeviceName(result)
 
         if (serviceData != null) {

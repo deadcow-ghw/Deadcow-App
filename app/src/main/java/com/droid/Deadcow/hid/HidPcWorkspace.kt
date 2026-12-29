@@ -1153,8 +1153,6 @@ private suspend fun runScript(
     if (script.commands.isEmpty()) return
     trackBadHidRun(context)
 
-    // Injection automatique du script via UDSB (USB HID Host) si un device HID est connecte,
-    // sinon fallback sur la connexion HID existante (BLE / Bluetooth).
     val executedViaUdsb = try {
         val udsbController = UsbHostHidController(context)
         val hasUdsbDevice = udsbController.checkDevices()

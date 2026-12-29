@@ -38,10 +38,6 @@ class BluetoothAdvertiser {
         val effectiveData = pluginDecision.advertiseData
         val effectiveScanResponse = pluginDecision.scanResponse
 
-        // BLE pair/setup protocols (Samsung Watch/Buds, FastPair, SwiftPair, Continuity)
-        // require standard legacy Bluetooth 4.x advertisements (channels 37/38/39).
-        // Extended advertising with setLegacyMode(false) is only used when explicitly requested
-        // or when payload exceeds standard 31-byte legacy limit.
         if (!forceLegacy && Helper.canUseExtendedAdvertising()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 advertiseExtended(effectiveData, effectiveScanResponse, connectable)
@@ -63,7 +59,6 @@ class BluetoothAdvertiser {
             return
         }
 
-        // Clean up any previously active advertisement first
         stopAdvertisingInternal()
 
         val settings = AdvertiseSettings.Builder()

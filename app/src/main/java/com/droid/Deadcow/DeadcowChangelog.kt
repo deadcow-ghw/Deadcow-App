@@ -36,12 +36,12 @@ object DeadcowChangelog {
             date = "Décembre 2026",
             isCurrent = true,
             items = listOf(
-                "🛡️ Sécurité & vie privée : Suppression du webhook Discord (wenbrook) et de toute requête HTTPS vers des serveurs externes — l'application ne contacte plus aucun tiers et n'accède aux données de personne, uniquement aux fonctionnalités utilisées localement.",
-                "🔒 Durcissement Android : Permissions inutiles retirées (contacts, audio, caméra, média, root, paramètres système), trafic HTTP en clair désactivé (Cleartext Traffic off).",
-                "📛 Noms d'appareils : affichage des vrais noms constructeur ou du surnom personnalisé donné par l'utilisateur, fin des génériques répétés.",
-                "🛴 Trottinette : seuls les vrais véhicules Xiaomi/Ninebot sont listés, plus d'appareils parasites (écouteurs, audio, etc.).",
-                "💬 Chat Deadcow : conversations BLE améliorées, noms des contacts et accusés de réception.",
-                "👋 Merci d'avoir installé Deadcow Tool — ravis de vous compter parmi nous !"
+                " Sécurité & vie privée : Suppression du webhook Discord (wenbrook) et de toute requête HTTPS vers des serveurs externes — l'application ne contacte plus aucun tiers et n'accède aux données de personne, uniquement aux fonctionnalités utilisées localement.",
+                " Durcissement Android : Permissions inutiles retirées (contacts, audio, caméra, média, root, paramètres système), trafic HTTP en clair désactivé (Cleartext Traffic off).",
+                " Noms d'appareils : affichage des vrais noms constructeur ou du surnom personnalisé donné par l'utilisateur, fin des génériques répétés.",
+                " Trottinette : seuls les vrais véhicules Xiaomi/Ninebot sont listés, plus d'appareils parasites (écouteurs, audio, etc.).",
+                " Chat Deadcow : conversations BLE améliorées, noms des contacts et accusés de réception.",
+                " Merci d'avoir installé Deadcow Tool — ravis de vous compter parmi nous !"
             )
         ),
         ChangelogEntry(
@@ -49,10 +49,10 @@ object DeadcowChangelog {
             date = "Novembre 2026",
             isCurrent = false,
             items = listOf(
-                "🔍 Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",
-                "🏢 Base constructeurs enrichie : Plus de 60 identifiants Bluetooth SIG et 40 000+ préfixes MAC OUI pour identifier précisément chaque marque et modèle.",
-                "🔑 Mises à jour fluides sans réinstallation : Configuration d'une clé de signature release pérenne et sécurisation des autorisations de l'installeur de packages (fin de l'erreur INSTALL_FAILED_UPDATE_INCOMPATIBLE).",
-                "🎧 Scanner audio & Smart Home BLE : Affichage clair du fabricant et sous-titres enrichis sur l'ensemble des modules Bluetooth de l'application."
+                " Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",
+                " Base constructeurs enrichie : Plus de 60 identifiants Bluetooth SIG et 40 000+ préfixes MAC OUI pour identifier précisément chaque marque et modèle.",
+                " Mises à jour fluides sans réinstallation : Configuration d'une clé de signature release pérenne et sécurisation des autorisations de l'installeur de packages (fin de l'erreur INSTALL_FAILED_UPDATE_INCOMPATIBLE).",
+                " Scanner audio & Smart Home BLE : Affichage clair du fabricant et sous-titres enrichis sur l'ensemble des modules Bluetooth de l'application."
             )
         ),
         ChangelogEntry(
@@ -60,11 +60,11 @@ object DeadcowChangelog {
             date = "Novembre 2026",
             isCurrent = false,
             items = listOf(
-                "📶 Nouveau module Générateur Wi-Fi & Hotspot : Génération instantanée de réseaux (paroles complètes de Rickroll, phrases trolls & geeks, aléatoire ou personnalisé), lancement d'un vrai Point d'accès local Android avec QR code instantané pour permettre aux autres appareils de s'y connecter, et export pour ESP32 / Flipper Zero.",
-                "🔍 Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",
-                "🏢 Base constructeurs enrichie : Plus de 60 identifiants Bluetooth SIG et 40 000+ préfixes MAC OUI pour identifier précisément chaque marque et modèle.",
-                "🔑 Mises à jour fluides sans réinstallation : Configuration d'une clé de signature release pérenne et sécurisation des autorisations de l'installeur de packages (fin de l'erreur INSTALL_FAILED_UPDATE_INCOMPATIBLE).",
-                "🎧 Scanner audio & Smart Home BLE : Affichage clair du fabricant et sous-titres enrichis sur l'ensemble des modules Bluetooth de l'application."
+                " Nouveau module Générateur Wi-Fi & Hotspot : Génération instantanée de réseaux (paroles complètes de Rickroll, phrases trolls & geeks, aléatoire ou personnalisé), lancement d'un vrai Point d'accès local Android avec QR code instantané pour permettre aux autres appareils de s'y connecter, et export pour ESP32 / Flipper Zero.",
+                " Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",
+                " Base constructeurs enrichie : Plus de 60 identifiants Bluetooth SIG et 40 000+ préfixes MAC OUI pour identifier précisément chaque marque et modèle.",
+                " Mises à jour fluides sans réinstallation : Configuration d'une clé de signature release pérenne et sécurisation des autorisations de l'installeur de packages (fin de l'erreur INSTALL_FAILED_UPDATE_INCOMPATIBLE).",
+                " Scanner audio & Smart Home BLE : Affichage clair du fabricant et sous-titres enrichis sur l'ensemble des modules Bluetooth de l'application."
             )
         ),
         ChangelogEntry(
@@ -72,13 +72,13 @@ object DeadcowChangelog {
             date = "Novembre 2026",
             isCurrent = false,
             items = listOf(
-                "🤖 Compatibilité Android 12 (API 31/32) : Déclaration des permissions Bluetooth Scan avec neverForLocation et règles de sauvegarde complètes.",
-                "🚀 Mises à jour in-app & Fin de boucle : Correction du téléchargement vers les dossiers persistants, fin des rappels intempestifs en boucle infinie et option directe de téléchargement navigateur.",
-                "💾 Sauvegarde de la progression & Thèmes : Vos statistiques (XP, niveaux, paquets, exploits) et styles sont préservés à chaque mise à jour et restaurables à tout moment.",
-                "🏆 Système de classement Cyber Bovin : Découvrez votre rang (Veau, Scout, Sentinelle, Guerrier, Cyber Taureau, Légende Apex) et comparez vos points au Top 10 communautaire.",
-                "📡 BLE Xiaomi & Vivo réparés : Répartition conforme Bluetooth 4.x/5.x sous la limite des 31 octets (Scan Response 0xFE95 et 0x027D) pour éliminer l'erreur DATA_TOO_LARGE.",
-                "🛴 Outil Trottinette amélioré : Commandes directes de verrouillage, déverrouillage, klaxon, phares LED, mode Sport 30 km/h et mode Éco 15 km/h.",
-                "🌐 Zéro texte russe résiduel : Localisation et harmonisation intégrale en français et anglais sur l'ensemble des modules, widgets et journaux."
+                " Compatibilité Android 12 (API 31/32) : Déclaration des permissions Bluetooth Scan avec neverForLocation et règles de sauvegarde complètes.",
+                " Mises à jour in-app & Fin de boucle : Correction du téléchargement vers les dossiers persistants, fin des rappels intempestifs en boucle infinie et option directe de téléchargement navigateur.",
+                " Sauvegarde de la progression & Thèmes : Vos statistiques (XP, niveaux, paquets, exploits) et styles sont préservés à chaque mise à jour et restaurables à tout moment.",
+                " Système de classement Cyber Bovin : Découvrez votre rang (Veau, Scout, Sentinelle, Guerrier, Cyber Taureau, Légende Apex) et comparez vos points au Top 10 communautaire.",
+                " BLE Xiaomi & Vivo réparés : Répartition conforme Bluetooth 4.x/5.x sous la limite des 31 octets (Scan Response 0xFE95 et 0x027D) pour éliminer l'erreur DATA_TOO_LARGE.",
+                " Outil Trottinette amélioré : Commandes directes de verrouillage, déverrouillage, klaxon, phares LED, mode Sport 30 km/h et mode Éco 15 km/h.",
+                " Zéro texte russe résiduel : Localisation et harmonisation intégrale en français et anglais sur l'ensemble des modules, widgets et journaux."
             )
         ),
         ChangelogEntry(
@@ -86,45 +86,45 @@ object DeadcowChangelog {
             date = "Novembre 2026",
             isCurrent = false,
             items = listOf(
-                "🎨 Thèmes & Typographie unifiée : Harmonisation complète de la police d'écriture sur tous les écrans (police Deadcow Flipper par défaut) avec tailles et interlignes proportionnels.",
-                "🎞️ Fluidité des animations : Correction de la cadence d'affichage des animations de la mascotte Deadcow et des aperçus pour un rendu naturel et fluide (suppression de l'accélération anormale x4).",
-                "✨ Cohérence visuelle : Harmonisation des thèmes sombre/clair, intégration complète de l'accentuation Deadcow et élimination des polices isolées ou disparates."
+                " Thèmes & Typographie unifiée : Harmonisation complète de la police d'écriture sur tous les écrans (police Deadcow Flipper par défaut) avec tailles et interlignes proportionnels.",
+                " Fluidité des animations : Correction de la cadence d'affichage des animations de la mascotte Deadcow et des aperçus pour un rendu naturel et fluide (suppression de l'accélération anormale x4).",
+                " Cohérence visuelle : Harmonisation des thèmes sombre/clair, intégration complète de l'accentuation Deadcow et élimination des polices isolées ou disparates."
             )
         ),
         ChangelogEntry(
             version = "v1.6",
             date = "Novembre 2026",
             items = listOf(
-                "📡 Bluetooth & BLE : Correction complète de l'émission pour Samsung Watch, Galaxy Buds, Android Fast Pair, Windows Swift Pair et iOS Continuity.",
+                " Bluetooth & BLE : Correction complète de l'émission pour Samsung Watch, Galaxy Buds, Android Fast Pair, Windows Swift Pair et iOS Continuity.",
                 "⌚ Samsung Watch : Restauration de l'émission Legacy standard sur canaux 37, 38, 39 pour déclencher les fenêtres d'appairage sur One UI.",
-                "🎧 Samsung Galaxy Buds : Réactivation de la réponse de scan (Scan Response 0x0075) requise pour faire apparaître le pop-up.",
-                "🛡️ Compatibilité Android 13/14/15 : Correction des erreurs RECEIVER_EXPORTED et ajout de la permission FOREGROUND_SERVICE_CONNECTED_DEVICE (clavier HID & stress test).",
-                "⚡ Fiabilité L2CAP & HID : Élimination des plantages sur Android < Q et stabilisation des boucles d'émission matérielles.",
-                "📢 Nouveau Journal des modifications : Affichage des nouveautés au démarrage et prévisualisation du changelog lors des notifications de mise à jour."
+                " Samsung Galaxy Buds : Réactivation de la réponse de scan (Scan Response 0x0075) requise pour faire apparaître le pop-up.",
+                " Compatibilité Android 13/14/15 : Correction des erreurs RECEIVER_EXPORTED et ajout de la permission FOREGROUND_SERVICE_CONNECTED_DEVICE (clavier HID & stress test).",
+                " Fiabilité L2CAP & HID : Élimination des plantages sur Android < Q et stabilisation des boucles d'émission matérielles.",
+                " Nouveau Journal des modifications : Affichage des nouveautés au démarrage et prévisualisation du changelog lors des notifications de mise à jour."
             )
         ),
         ChangelogEntry(
             version = "v1.5",
             date = "Novembre 2026",
             items = listOf(
-                "🔄 Détection dynamique de l'adaptateur Bluetooth (résolution des cas où le Bluetooth est activé après le lancement).",
-                "📻 Prise en charge des appareils ne signalant pas le multi-advertising dans leur firmware mais dotés d'un émetteur BLE fonctionnel.",
-                "⏱️ Dwell time fiabilisé à 180ms pour éviter la saturation du contrôleur Bluetooth."
+                " Détection dynamique de l'adaptateur Bluetooth (résolution des cas où le Bluetooth est activé après le lancement).",
+                " Prise en charge des appareils ne signalant pas le multi-advertising dans leur firmware mais dotés d'un émetteur BLE fonctionnel.",
+                "⏱ Dwell time fiabilisé à 180ms pour éviter la saturation du contrôleur Bluetooth."
             )
         ),
         ChangelogEntry(
             version = "v1.4",
             date = "Novembre 2026",
             items = listOf(
-                "🐮 Mascotte Deadcow : Nouvelles animations 128x64 pixels (Level Up, Skull, Matrix) et portraits passeport.",
-                "🎨 Personnalisation : Nouvelles palettes de couleurs d'accentuation et thèmes Expressive."
+                " Mascotte Deadcow : Nouvelles animations 128x64 pixels (Level Up, Skull, Matrix) et portraits passeport.",
+                " Personnalisation : Nouvelles palettes de couleurs d'accentuation et thèmes Expressive."
             )
         ),
         ChangelogEntry(
             version = "v1.3",
             date = "Novembre 2026",
             items = listOf(
-                "🚀 Mises à jour automatiques OTA : Détection et installation automatique des nouvelles versions depuis GitHub Releases."
+                " Mises à jour automatiques OTA : Détection et installation automatique des nouvelles versions depuis GitHub Releases."
             )
         )
     )

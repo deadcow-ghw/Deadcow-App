@@ -739,7 +739,6 @@ private fun extractFirstUrl(content: String?): String? {
 }
 
 private fun isEmulationSupported(scan: NfcScanEntity): Boolean {
-    // Support all tag types that have NDEF data or are known emulatable types
     val hasNdef = scan.ndefHex != null && scan.ndefHex!!.isNotBlank()
     val allText = listOf(
         scan.type,
@@ -769,14 +768,11 @@ private fun isEmulationSupported(scan: NfcScanEntity): Boolean {
 }
 
 private fun buildEmulationNdefHex(scan: NfcScanEntity?): String? {
-    // Use the raw NDEF hex from the scan if available
     scan?.ndefHex?.takeIf { it.isNotBlank() }?.let { return it }
-    // Fallback: build a URI record from the NDEF content if it's a URL
     val url = extractFirstUrl(scan?.ndefContent)
     if (!url.isNullOrBlank()) {
         return buildUriNdefHex(url!!)
     }
-    // Fallback: create a simple text record with UID
     val uid = scan?.uidHex?.replace(" ", "")?.lowercase(Locale.getDefault()).orEmpty().ifBlank { "unknown" }
     return buildTextNdefHex("Deadcow NFC Tag: $uid")
 }

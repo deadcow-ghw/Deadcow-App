@@ -141,7 +141,6 @@ object AutoUpdater {
                     return@launch
                 }
 
-                // If this is an auto-check at startup and the user already dismissed this specific version, do not prompt repeatedly in an infinite loop
                 val dismissedCode = getDismissedVersionCode(appContext)
                 if (!manualTrigger && remoteRelease.versionCode <= dismissedCode) {
                     _state.value = AutoUpdateState.Idle
@@ -310,7 +309,6 @@ object AutoUpdater {
     }
 
     private fun fetchLatestReleaseInfo(): DeadcowReleaseInfo? {
-        // 1. Check GitHub Releases API first (checks both version.json asset and Deadcow-release.apk asset)
         runCatching {
             val jsonText = httpGetText(GITHUB_RELEASES_API)
             val releases = JSONArray(jsonText)
@@ -371,7 +369,6 @@ object AutoUpdater {
             Log.w(TAG, "GitHub Releases API lookup failed: ${it.message}")
         }
 
-        // 2. Fallback to gh-pages version.json if API is rate-limited
         runCatching {
             val vJson = JSONObject(httpGetText(VERSION_JSON_GHPAGES))
             val apkUrl = vJson.optString("apkUrl", "")
@@ -508,7 +505,6 @@ object AutoUpdater {
     private fun trySilentInstall(context: Context, apkFile: File): Boolean {
         val remoteTmpPath = "/data/local/tmp/deadcow_auto_update.apk"
 
-        // 1. Try silent install via Shizuku if running and granted
         runCatching {
             if (Shizuku.pingBinder() &&
                 Shizuku.checkSelfPermission() == android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -521,7 +517,6 @@ object AutoUpdater {
             }
         }
 
-        // 2. Try silent install via Root (`su -c`) if rooted
         runCatching {
             val cmd = "cp '${apkFile.absolutePath}' '$remoteTmpPath' && chmod 644 '$remoteTmpPath' && pm install -r '$remoteTmpPath' && rm -f '$remoteTmpPath'"
             val proc = Runtime.getRuntime().exec(arrayOf("su", "-c", cmd))

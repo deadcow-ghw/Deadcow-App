@@ -103,7 +103,6 @@ object BluetoothDeviceResolver {
         val address = device.address.orEmpty().uppercase(Locale.ROOT)
         val cached = if (address.isNotBlank()) cache[address] else null
 
-        // 1. Determine user/advertised name
         val rawSystemName = runCatching { device.name }.getOrNull()?.trim()
         val rawExtraName = extraName?.trim()
         val rawRecordName = scanRecord?.deviceName?.trim()
@@ -111,7 +110,6 @@ object BluetoothDeviceResolver {
         val advertisedName = listOfNotNull(rawRecordName, rawExtraName, rawSystemName)
             .firstOrNull { !isGenericUnknown(it) }
 
-        // Fast Pair check
         var fastPairModelId: String? = null
         var fastPairDeviceName: String? = null
         var fastPairManufacturer: String? = null
@@ -131,7 +129,6 @@ object BluetoothDeviceResolver {
             }
         }
 
-        // 2. Determine Manufacturer / Brand
         var detectedCompany: String? = null
         var appleSubtypeCategory: String? = null
         if (scanRecord != null) {
@@ -174,7 +171,6 @@ object BluetoothDeviceResolver {
             ?: nameBrand
             ?: cached?.manufacturer
 
-        // 3. Determine Category
         val resolvedBtClass = btClass ?: runCatching { device.bluetoothClass }.getOrNull()
         val majorClass = resolvedBtClass?.majorDeviceClass ?: BluetoothClass.Device.Major.UNCATEGORIZED
         val serviceUuids = scanRecord?.serviceUuids?.map { it.uuid.toString().lowercase(Locale.ROOT) }.orEmpty()
@@ -198,7 +194,6 @@ object BluetoothDeviceResolver {
             else -> "BLE"
         }
 
-        // 4. Formulate Primary Name
         val isUserNamed = advertisedName != null || fastPairDeviceName != null
         val primaryName = when {
             advertisedName != null -> advertisedName
@@ -208,7 +203,6 @@ object BluetoothDeviceResolver {
             else -> "Périphérique $category (${if (address.length >= 5) address.takeLast(5) else "BT"})"
         }
 
-        // 5. Formulate Subtitle
         val detailSubtitle = if (manufacturer != null && !primaryName.contains(manufacturer, ignoreCase = true)) {
             "$address • $manufacturer"
         } else {
