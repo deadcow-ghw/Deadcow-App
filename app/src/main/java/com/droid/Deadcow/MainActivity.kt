@@ -865,7 +865,7 @@ fun MainScreen(
                         )
                         Text(
                             text = uState.release.releaseNotes.ifBlank {
-                                "• Support Android 12 (API 31/32) optimisé\n• Fix téléchargement des mises à jour & fin de la boucle infinie\n• Sauvegarde persistante de la progression et thèmes\n• Système de classement & Leaderboard Cyber Bovin\n• Fix BLE Xiaomi HyperOS & Vivo TWS\n• Améliorations de l'outil trottinette (Verrouillage, Phares, Bip, Débridage)\n• Suppression des textes russes résiduels"
+                                "• 🛡️ Suppression du webhook Discord (wenbrook) et des requêtes HTTPS vers l'extérieur — plus aucun contact avec des serveurs tiers\n• 🔒 Vie privée : permissions inutiles retirées, trafic HTTP en clair désactivé\n• 📛 Vrais noms d'appareils et surnoms utilisateurs, fin des génériques répétés\n• 🛴 Trottinette : seuls les vrais véhicules Xiaomi/Ninebot, plus d'appareils parasites\n• 💬 Chat Deadcow amélioré entre applications\n• 👋 Merci d'avoir installé Deadcow Tool — ravis de vous compter parmi nous !"
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -4161,7 +4161,7 @@ fun SettingsScreen(spamViewModel: SpamViewModel, DeadcowViewModel: DeadcowViewMo
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text("Journal des modifications (Changelog)", style = MaterialTheme.typography.bodyLarge)
                                     Text(
-                                        text = "Nouveautés v1.8 : Android 12, Leaderboard, Trottinette, BLE Xiaomi & Vivo",
+                                        text = "Nouveautés v2.22 : Sécurité, vie privée, noms d'appareils, trottinette, chat",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -4224,6 +4224,15 @@ fun SettingsScreen(spamViewModel: SpamViewModel, DeadcowViewModel: DeadcowViewMo
                                 }
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
+                            MaterialDivider()
+                            Text(
+                                text = "Merci d'avoir installé Deadcow Tool — cela nous fait plaisir de vous compter parmi nous ! 🐂",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = accentColor,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+                            )
                         }
                     }
                 }

@@ -902,9 +902,16 @@ fun DeadcowChatConversationScreen(
     val context = LocalContext.current
     val chatManager = remember { DeadcowChatManager(context) }
     val accentColor = MaterialTheme.colorScheme.primary
+    val myName = chatManager.currentUser.value ?: "Moi"
+    val allMessages = GlobalChatData.globalMessages
 
     var messageText by remember { mutableStateOf("") }
-    val messages = remember { mutableStateListOf<String>() }
+
+    LaunchedEffect(Unit) {
+        chatManager.setMessageHandler(userId) { msg ->
+            // Les messages entrants sont déjà ajoutés à GlobalChatData par le gestionnaire BLE
+        }
+    }
 
     MaterialBackground(accentColor = accentColor) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -922,12 +929,28 @@ fun DeadcowChatConversationScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(messages) { message ->
+                items(
+                    items = allMessages,
+                    key = { it.id }
+                ) { msg ->
                     ChatBubble(
-                        message = message,
-                        isFromMe = true,
-                        accentColor = accentColor
+                        message = msg.message,
+                        userName = msg.userName,
+                        isFromMe = msg.userName == myName,
+                        accentColor = accentColor,
+                        timestamp = msg.timestamp
                     )
+                }
+                if (allMessages.isEmpty()) {
+                    item {
+                        Text(
+                            text = "Aucun message pour le moment. Envoyez le premier !",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 24.dp)
+                        )
+                    }
                 }
             }
 
@@ -953,11 +976,11 @@ fun DeadcowChatConversationScreen(
                     )
                 )
 
-                DeadcowIconButton(
+                com.droid.Deadcow.DeadcowIconButton(
                     onClick = {
                         if (messageText.isNotBlank()) {
-                            messages.add(messageText)
-                            messageText = ""
+                            val sent = chatManager.sendMessage(messageText)
+                            if (sent) messageText = ""
                         }
                     },
                     modifier = Modifier
@@ -980,31 +1003,59 @@ fun DeadcowChatConversationScreen(
 @Composable
 fun ChatBubble(
     message: String,
+    userName: String,
     isFromMe: Boolean,
-    accentColor: Color
+    accentColor: Color,
+    timestamp: Long = System.currentTimeMillis()
 ) {
+    val time = java.time.Instant.ofEpochMilli(timestamp)
+        .atZone(java.time.ZoneId.systemDefault())
+        .toLocalTime()
+        .toString()
+        .take(5)
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (isFromMe) Arrangement.End else Arrangement.Start
+        horizontalArrangement = if (isFromMe) Arrangement.End else Arrangement.Start,
+        verticalAlignment = Alignment.Top
     ) {
-        Box(
+        Column(
             modifier = Modifier
-                .clip(
-                    if (isFromMe) {
-                        AbsoluteRoundedCornerShape(16.dp, 16.dp, 4.dp, 16.dp)
-                    } else {
-                        AbsoluteRoundedCornerShape(16.dp, 16.dp, 16.dp, 4.dp)
-                    }
-                )
-                .background(
-                    if (isFromMe) accentColor else MaterialTheme.colorScheme.surfaceVariant
-                )
-                .padding(12.dp, 8.dp)
+                .widthIn(max = 280.dp),
+            verticalArrangement = Arrangement.Top
         ) {
+            if (!isFromMe) {
+                Text(
+                    text = userName.ifBlank { "Inconnu" },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(bottom = 2.dp)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .clip(
+                        if (isFromMe) {
+                            AbsoluteRoundedCornerShape(16.dp, 16.dp, 4.dp, 16.dp)
+                        } else {
+                            AbsoluteRoundedCornerShape(16.dp, 16.dp, 16.dp, 4.dp)
+                        }
+                    )
+                    .background(
+                        if (isFromMe) accentColor else MaterialTheme.colorScheme.surfaceVariant
+                    )
+                    .padding(12.dp, 8.dp)
+            ) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (isFromMe) Color.White else MaterialTheme.colorScheme.onBackground
+                )
+            }
             Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (isFromMe) Color.White else MaterialTheme.colorScheme.onBackground
+                text = time,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
+                modifier = Modifier.padding(top = 2.dp)
             )
         }
     }

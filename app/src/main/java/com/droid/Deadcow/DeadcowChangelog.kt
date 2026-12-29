@@ -32,13 +32,27 @@ object DeadcowChangelog {
 
     val ENTRIES = listOf(
         ChangelogEntry(
-            version = "v1.22",
-            date = "Novembre 2026",
+            version = "v2.22",
+            date = "Décembre 2026",
             isCurrent = true,
             items = listOf(
-                "🐂 Logs & Notifications Discord Webhook : Intégration d'un système d'alerte en direct vers votre salon Discord pour chaque événement majeur (démarrage, crash fatal, lancements d'attaques BLE/Jammer, Hotspot Wi-Fi, BadUSB, NFC, Level Up et mises à jour).",
-                "⚡ Envoi non-bloquant & sécurisé : File d'attente asynchrone avec coroutines, respect du rate-limit Discord et capture d'urgence des crashs avec stack trace complète.",
-                "⚙️ Contrôle total dans les Paramètres : Bouton d'activation/désactivation du webhook et outil de test manuel avec notification immédiate."
+                "🛡️ Sécurité & vie privée : Suppression du webhook Discord (wenbrook) et de toute requête HTTPS vers des serveurs externes — l'application ne contacte plus aucun tiers et n'accède aux données de personne, uniquement aux fonctionnalités utilisées localement.",
+                "🔒 Durcissement Android : Permissions inutiles retirées (contacts, audio, caméra, média, root, paramètres système), trafic HTTP en clair désactivé (Cleartext Traffic off).",
+                "📛 Noms d'appareils : affichage des vrais noms constructeur ou du surnom personnalisé donné par l'utilisateur, fin des génériques répétés.",
+                "🛴 Trottinette : seuls les vrais véhicules Xiaomi/Ninebot sont listés, plus d'appareils parasites (écouteurs, audio, etc.).",
+                "💬 Chat Deadcow : conversations BLE améliorées, noms des contacts et accusés de réception.",
+                "👋 Merci d'avoir installé Deadcow Tool — ravis de vous compter parmi nous !"
+            )
+        ),
+        ChangelogEntry(
+            version = "v1.22",
+            date = "Novembre 2026",
+            isCurrent = false,
+            items = listOf(
+                "🔍 Identification Bluetooth avancée : Fin des appareils 'Unknown' ! Affichage automatique des vrais noms utilisateur (paquets BLE et inquiry classique) ou de la marque et catégorie détaillée (Apple, Samsung, Sony, JBL, Bose, Xiaomi, Google, Logitech, etc.).",
+                "🏢 Base constructeurs enrichie : Plus de 60 identifiants Bluetooth SIG et 40 000+ préfixes MAC OUI pour identifier précisément chaque marque et modèle.",
+                "🔑 Mises à jour fluides sans réinstallation : Configuration d'une clé de signature release pérenne et sécurisation des autorisations de l'installeur de packages (fin de l'erreur INSTALL_FAILED_UPDATE_INCOMPATIBLE).",
+                "🎧 Scanner audio & Smart Home BLE : Affichage clair du fabricant et sous-titres enrichis sur l'ensemble des modules Bluetooth de l'application."
             )
         ),
         ChangelogEntry(
