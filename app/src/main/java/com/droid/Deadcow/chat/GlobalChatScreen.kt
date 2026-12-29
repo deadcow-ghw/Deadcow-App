@@ -115,7 +115,6 @@ fun GlobalChatScreen(navController: NavController) {
                 }
             )
 
-            // Status bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -26,7 +26,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 58
-        versionName = "2.21"
+        versionName = "2.22"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -232,6 +232,6 @@ abstract class CopyApkToRootTask : DefaultTask() {
 
 tasks.register<CopyApkToRootTask>("copyApkToRoot") {
     group = "build"
-    description = "Copie l'APK Release signée vers /Deadcow-v2.20.apk a la racine du projet"
+    description = "Copie l'APK Release signée vers /Deadcow-v2.22.apk a la racine du projet"
     dependsOn("assembleRelease")
 }

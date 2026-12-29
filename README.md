@@ -1,4 +1,4 @@
-# 🐮 Deadcow — V2.20
+#  Deadcow — V2.20
 
 <p align="center">
   <img src="docs/assets/deadcow-icon.png" alt="Deadcow Mascot" width="160" height="160" style="border-radius: 24px;">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#-fonctionnalités"><img src="https://img.shields.io/badge/Version-v2.20-orange.svg" alt="Version"></a>
+  <a href="#-fonctionnalités"><img src="https://img.shields.io/badge/Version-v2.22-orange.svg" alt="Version"></a>
   <a href="#-licence--crédits"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License"></a>
   <a href="#-documentation-en-ligne"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-green.svg" alt="Docs"></a>
   <a href="#"><img src="https://img.shields.io/badge/Langues-Français%20%7C%20English%20%7C%20Русский-purple.svg" alt="Languages"></a>
@@ -20,7 +20,7 @@
 
 ---
 
-## 📑 Table des matières
+##  Table des matières
 
 * [À propos du Projet](#-à-propos-du-projet)
 * [Fonctionnalités & Arsenal V1](#-fonctionnalités--arsenal-v1)
@@ -31,7 +31,7 @@
 
 ---
 
-## 🏴‍☠️ À propos du Projet
+##  À propos du Projet
 
 **Deadcow** est une suite logicielle Android puissante, portable et modulaire conçue pour les passionnés d'audit de sécurité, de radiofréquences et de bidouillage matériel. Inspirée de l'esprit du **Flipper Zero** et développée pour fonctionner sans nécessiter de droits root, elle transforme un smartphone standard en véritable couteau suisse d'interception et d'émission de protocoles.
 
@@ -41,50 +41,51 @@ Ce fork est dédié :
 
 ---
 
-## 🚀 Fonctionnalités & Arsenal V1
+##  Fonctionnalités & Arsenal V1
 
-### 📡 Infrarouge (IR)
+###  Infrarouge (IR)
 * **Base de données de télécommandes universelles** : Contrôle immédiat de téléviseurs, systèmes de climatisation, amplificateurs audio et projecteurs (intégrée depuis les dépôts Flipper-IRDB et firmware Flipper Zero).
 * **IR-Storm** : Rafale automatisée de signaux de mise hors tension pour tests massifs d'environnements.
 * **Brouilleur IR (IR Jammer)** : Saturation optique empêchant la réception de commandes par les équipements récepteurs.
 
-### 📶 Bluetooth & Bluetooth Low Energy (BLE)
+###  Bluetooth & Bluetooth Low Energy (BLE)
 * **Scanner NRF Avancé** : Détection exhaustive des balises BLE, analyse de payloads publicitaires et surveillance spectrale.
 * **Spam & Émulation d'appairage** : Tests de robustesse via l'émission de trames FastPair (Android), SwiftPair (Windows) et Continuity / Setup (iOS/macOS).
 * **Clavier & Souris sans fil (HID)** : Émulation d'un périphérique d'entrée humain Bluetooth pour piloter un ordinateur ou déclencher des scénarios d'automatisation.
 * **Deadcow Chat** : Messagerie locale directe hors-réseau (mesh P2P) fonctionnant à 100% via le protocole BLE entre utilisateurs de Deadcow.
 
-### 💳 NFC & RFID
+###  NFC & RFID
 * **Lecture & Émulation de cartes/tags** : Lecture bas niveau, clonage et rejeu d'identifiants NFC compatibles.
 * **Analyse de protocoles** : Détection des puces MIFARE, NTAG, FeliCa et ISO-DEP.
 
-### 🌐 Réseau Local & Wi-Fi
+###  Réseau Local & Wi-Fi
 * **Scanner LAN Ultra-rapide** : Cartographie des hôtes actifs, détection des services ouverts, identification des adresses MAC et fabricants sur le sous-réseau.
 * **Outils d'audit réseau** : Simulations de résilience et tests de robustesse Wi-Fi.
 * **Point d'accès local (Hotspot) + Générateur QR Wi-Fi** : Création d'un hotspot local avec partage de credentials via QR Code.
 * **Connexion Wi-Fi (NOUVEAU)** : Connexion programmatique à un réseau Wi-Fi avec gestion des configurations WPA/WPA2/WEP, ajout/suppression de réseaux, et statut de connexion en temps réel.
 
-### 🛡️ Pentest Wi-Fi CVE (NOUVEAU v2.20)
+###  Pentest Wi-Fi CVE (NOUVEAU v2.22)
 * **Base de données CVE embarquée** : Référentiel de failles Wi-Fi réelles (KRACK, Dragonblood WPA3, FragAttacks, WPS PixieDust, PMKID, Rogue AP / Evil Twin, Deauth Flood, WEP/TKIP cassé, 802.11r, OWE, Beacon Spoofing AstraLorW).
 * **Scanner de vulnérabilités** : Détection automatique des réseaux à portée et suggestion de la CVE la plus probable (WEP → CVE-2024-0001, WPA2 → KRACK, WPA3 → Dragonblood, WPS activé → PixieDust…).
 * **Attaques simulées** : Capture handshake EAPOL, déauth flood, WPS PixieDust, déploiement Evil Twin.
 * **Logs d'audit** : Journal horodaté de chaque action pour rapport de pentest.
-* ⚠️ *À utiliser uniquement sur des réseaux et équipements dont vous êtes propriétaire ou autorisé à auditer.*
+*  *À utiliser uniquement sur des réseaux et équipements dont vous êtes propriétaire ou autorisé à auditer.*
 
-### 🎮 Système de Mascotte Deadcow
+###  Système de Mascotte Deadcow
 * Plus vous effectuez d'actions (scans, émissions, analyses), plus votre **Deadcow** monte en niveau d'expérience (Level 1, Level 2, etc.) avec des animations personnalisées.
 
-### 🔔 Alertes Discord (Webhook)
-* Notifications d'événements critiques (Wi-Fi, BLE, NFC, BadUSB, crashs) envoyées vers un webhook Discord configurable depuis l'application.
+###  Vie privée & sécurité
+* Aucun webhook ni envoi de données vers des serveurs externes : l'application ne contacte aucun tiers et n'accède aux données personnelles de personne. Toutes les fonctionnalités s'exécutent localement sur l'appareil.
+* Trafic HTTP en clair désactivé (Cleartext Traffic off) et permissions minimales (AndroidManifest).
 
 ---
 
-## 📥 Installation & APK
+##  Installation & APK
 
 ### Option 1 — Depuis les Releases GitHub (recommandé)
 
 1. Rendez-vous sur l'onglet **[Releases](../../releases)** du dépôt.
-2. Téléchargez le fichier `Deadcow-v2.20.apk` (version signée Release).
+2. Téléchargez le fichier `Deadcow-v2.22.apk` (version signée Release).
 3. Sur votre appareil Android (version 8.0 / API 26 ou supérieure requise), ouvrez le fichier et autorisez l'installation d'applications tierces.
 4. Lancez **Deadcow** — l'application démarre directement en **Français** !
 
@@ -92,16 +93,16 @@ Ce fork est dédié :
 
 Si vous avez compilé l'APK vous-même (voir [Build Local](#-build-local-compilation-depuis-les-sources)) :
 
-1. Copiez le fichier `Deadcow-v2.20.apk` sur votre clé USB ou sur votre appareil Android.
+1. Copiez le fichier `Deadcow-v2.22.apk` sur votre clé USB ou sur votre appareil Android.
 2. Branchez la clé sur votre appareil Android (via OTG) ou transférez le fichier sur le téléphone.
 3. Ouvrez le fichier `.apk` et autorisez l'installation d'applications provenant de sources inconnues.
 4. Lancez **Deadcow**.
 
-> 💡 L'APK généré est signé avec le keystore de release inclus dans le projet (`app/deadcow-release.jks`). Vous pouvez donc l'installer et le mettre à jour par-dessus une version précédente sans perdre vos données.
+>  L'APK généré est signé avec le keystore de release inclus dans le projet (`app/deadcow-release.jks`). Vous pouvez donc l'installer et le mettre à jour par-dessus une version précédente sans perdre vos données.
 
 ---
 
-## 🔧 Build Local (Compilation depuis les sources)
+##  Build Local (Compilation depuis les sources)
 
 Vous pouvez compiler l'APK Release signé directement depuis les sources, sans Android Studio.
 
@@ -133,7 +134,7 @@ $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-
 
 L'APK produit se trouve directement à la racine du projet :
 ```
-/home/ghw/Work/Deadcow-App/Deadcow-v2.20.apk
+/home/ghw/Work/Deadcow-App/Deadcow-v2.22.apk
 ```
 
 Il est également disponible dans l'emplacement Gradle :
@@ -141,9 +142,9 @@ Il est également disponible dans l'emplacement Gradle :
 app/build/outputs/apk/release/app-release.apk
 ```
 
-> 💡 Le task Gradle `copyApkToRoot` dépend de `assembleRelease` et copie automatiquement le résultat vers `/Deadcow-v2.20.apk` à la racine du projet. Vous pouvez aussi le faire manuellement :
+>  Le task Gradle `copyApkToRoot` dépend de `assembleRelease` et copie automatiquement le résultat vers `/Deadcow-v2.22.apk` à la racine du projet. Vous pouvez aussi le faire manuellement :
 > ```bash
-> cp app/build/outputs/apk/release/app-release.apk /home/ghw/Work/Deadcow-App/Deadcow-v2.20.apk
+> cp app/build/outputs/apk/release/app-release.apk /home/ghw/Work/Deadcow-App/Deadcow-v2.22.apk
 > ```
 
 Il est signé avec la configuration `release` définie dans `app/build.gradle.kts` (keystore `deadcow-release.jks` inclus).
@@ -160,7 +161,7 @@ export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
 
 ---
 
-## 📥 L'APK : Deadcow-v2.20.apk (à la racine du projet)
+##  L'APK : Deadcow-v2.22.apk (à la racine du projet)
 
 ### Point d'entrée unique
 
@@ -168,11 +169,11 @@ Tout le projet est désormais centralisé : **l'APK Release signée se trouve di
 
 ```
 /home/ghw/Work/Deadcow-App/
-├── Deadcow-v2.20.apk          # APK signé Release (copie finale)
-├── README.md                   # Notice d'utilisation
-├── deploy_usb_dev.sh          # Script de préparation / build → copie l'APK à la racine
-├── app/                        # Sources Android (module Gradle)
-└── docs/                       # Documentation
+ Deadcow-v2.22.apk          # APK signé Release (copie finale)
+ README.md                   # Notice d'utilisation
+ deploy_usb_dev.sh          # Script de préparation / build → copie l'APK à la racine
+ app/                        # Sources Android (module Gradle)
+ docs/                       # Documentation
 ```
 
 ### Procédure de build (tout se passe automatiquement)
@@ -191,19 +192,19 @@ cd /home/ghw/Work/Deadcow-App
 
 Le script :
 1. Lance `./gradlew copyApkToRoot` (qui dépend de `assembleRelease`).
-2. Copie le résultat vers `/home/ghw/Work/Deadcow-App/Deadcow-v2.20.apk`.
+2. Copie le résultat vers `/home/ghw/Work/Deadcow-App/Deadcow-v2.22.apk`.
 
 ### Installer l'APK
 
-1. Transférez `Deadcow-v2.20.apk` sur votre appareil Android ou branchez la clé USB (OTG).
+1. Transférez `Deadcow-v2.22.apk` sur votre appareil Android ou branchez la clé USB (OTG).
 2. Ouvrez le fichier `.apk` et autorisez l'installation depuis cette source.
 3. Lancez **Deadcow** — l'écran **Pentest Wi-Fi CVE** est disponible dans le menu Fonctions.
 
-> 💡 L'APK généré est signé avec le keystore de release inclus dans le projet (`app/deadcow-release.jks`). Vous pouvez donc l'installer et le mettre à jour par-dessus une version précédente sans perdre vos données.
+>  L'APK généré est signé avec le keystore de release inclus dans le projet (`app/deadcow-release.jks`). Vous pouvez donc l'installer et le mettre à jour par-dessus une version précédente sans perdre vos données.
 
 ---
 
-## 🌐 Documentation en ligne (GitHub Pages)
+##  Documentation en ligne (GitHub Pages)
 
 La documentation complète du projet et des plugins Python est hébergée et déployée sur **GitHub Pages** dans le dossier `/docs` :
 * Guide d'installation et de démarrage rapide.
@@ -212,7 +213,7 @@ La documentation complète du projet et des plugins Python est hébergée et dé
 
 ---
 
-## 📜 Licence & Mentions Légales
+##  Licence & Mentions Légales
 
 * Distribué sous licence **GNU General Public License v3.0 (GPLv3)**.
 * Développé à des fins éducatives, de recherche et d'audit défensif d'équipements autorisés.
@@ -222,5 +223,5 @@ La documentation complète du projet et des plugins Python est hébergée et dé
 
 <p align="center">
   <b>Deadcow Tool • Cult of the Dead Cow FR (cDc)</b><br>
-  🐂 Keep hacking, stay free.
+   Keep hacking, stay free.
 </p>

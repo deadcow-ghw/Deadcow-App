@@ -177,7 +177,6 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                // Level up tracked locally
             }
 
             when (deed) {
@@ -219,7 +218,6 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                // Level up tracked locally
             }
             DeadcowBackupManager.autoBackup(appContext)
         }
@@ -251,7 +249,6 @@ object DeadcowRepository {
             val prevLevel = current.level
             val newAppLevel = (nextIcounter / LEVEL_THRESHOLD) + 1
             if (newAppLevel > prevLevel) {
-                // Level up tracked locally
             }
             DeadcowBackupManager.autoBackup(appContext)
         }

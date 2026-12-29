@@ -37,11 +37,17 @@ import androidx.compose.material.icons.filled.Build
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.filled.VolumeUp
+
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +55,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +86,14 @@ fun ScooterHackScreen(
     val devices by viewModel.devices.collectAsState()
     val isScanning by viewModel.isScanning.collectAsState()
     val colorScheme = MaterialTheme.colorScheme
+
+    var renameTarget by remember { mutableStateOf<ScooterDevice?>(null) }
+    var renameInput by remember { mutableStateOf("") }
+
+    fun openRename(s: ScooterDevice) {
+        renameInput = s.name
+        renameTarget = s
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
@@ -185,11 +200,47 @@ fun ScooterHackScreen(
                             count = devices.size,
                             accent = accent,
                             onToggleConnect = { viewModel.toggleConnection(context, scooter) },
-                            onSendPayload = { payload, label -> viewModel.sendTuningPayload(payload, label) }
+                            onSendPayload = { payload, label -> viewModel.sendTuningPayload(payload, label) },
+                            onRename = { openRename(scooter) }
                         )
                     }
                 }
             }
+        }
+
+        renameTarget?.let { target ->
+            AlertDialog(
+                onDismissRequest = { renameTarget = null },
+                title = { Text("Renommer la trottinette") },
+                text = {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = renameInput,
+                            onValueChange = { renameInput = it },
+                            singleLine = true,
+                            label = { Text("Surnom") },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            viewModel.setNickname(context, target.address, renameInput)
+                            renameTarget = null
+                            renameInput = ""
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Enregistrer")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { renameTarget = null }) {
+                        Text("Annuler")
+                    }
+                }
+            )
         }
     }
 }
@@ -202,6 +253,7 @@ private fun ScooterDeviceCard(
     accent: Color,
     onToggleConnect: () -> Unit,
     onSendPayload: (ByteArray, String) -> Unit,
+    onRename: () -> Unit,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val connected = scooter.isConnected
@@ -258,6 +310,17 @@ private fun ScooterDeviceCard(
                             color = if (connected) accent else colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+                com.droid.Deadcow.DeadcowIconButton(
+                    onClick = onRename,
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Text(
+                        text = "",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = accent,
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
 
                 BatteryBadge(percent = scooter.batteryPercent, accent = accent)

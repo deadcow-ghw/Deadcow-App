@@ -29,7 +29,6 @@ object DeadcowBackupManager {
         val currentIcounter = dolphinPrefs.getInt("icounter", 0)
         val currentPackets = dolphinPrefs.getInt("ble_packets_sent", 0)
 
-        // Only restore if current state is fresh/uninitialized
         if (currentIcounter == 0 && currentPackets == 0) {
             restoreBackup(context)
         }
@@ -39,7 +38,6 @@ object DeadcowBackupManager {
         return runCatching {
             val root = JSONObject()
 
-            // 1. Dolphin / Progression Prefs
             val dolphinPrefs = context.getSharedPreferences(PREFS_DOLPHIN, Context.MODE_PRIVATE)
             val dolphinJson = JSONObject()
             dolphinPrefs.all.forEach { (key, value) ->
@@ -53,7 +51,6 @@ object DeadcowBackupManager {
             }
             root.put("dolphin_prefs", dolphinJson)
 
-            // 2. Deadcow / Theme / Config Prefs
             val DeadcowPrefs = context.getSharedPreferences(PREFS_DEADCOW, Context.MODE_PRIVATE)
             val DeadcowJson = JSONObject()
             DeadcowPrefs.all.forEach { (key, value) ->
@@ -70,11 +67,9 @@ object DeadcowBackupManager {
 
             val content = root.toString(2)
 
-            // Save to internal storage
             val internalFile = File(context.filesDir, BACKUP_FILE_NAME)
             internalFile.writeText(content)
 
-            // Save to external files dir (persists even if app data is partially cleared)
             val externalDir = context.getExternalFilesDir(null)
             if (externalDir != null) {
                 val externalFile = File(externalDir, BACKUP_FILE_NAME)
@@ -102,7 +97,6 @@ object DeadcowBackupManager {
 
             val root = JSONObject(file.readText())
 
-            // Restore dolphin_prefs
             if (root.has("dolphin_prefs")) {
                 val dJson = root.getJSONObject("dolphin_prefs")
                 val editor = context.getSharedPreferences(PREFS_DOLPHIN, Context.MODE_PRIVATE).edit()
@@ -118,7 +112,6 @@ object DeadcowBackupManager {
                 editor.apply()
             }
 
-            // Restore Deadcow_prefs (theme, animations, accent)
             if (root.has("Deadcow_prefs")) {
                 val pJson = root.getJSONObject("Deadcow_prefs")
                 val editor = context.getSharedPreferences(PREFS_DEADCOW, Context.MODE_PRIVATE).edit()

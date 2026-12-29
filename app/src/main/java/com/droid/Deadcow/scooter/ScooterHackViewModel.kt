@@ -10,6 +10,9 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.os.ParcelUuid
+import android.content.SharedPreferences
+import com.droid.Deadcow.BluetoothDeviceResolver
+import java.util.Locale
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +21,9 @@ import kotlinx.coroutines.flow.asStateFlow
 
 @SuppressLint("MissingPermission")
 class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val PREFS_NICK = "DeadcowScooterNicknames"
+    private val KEY_NICK_PREFIX = "nick_"
 
     private val _devices = MutableStateFlow<List<ScooterDevice>>(emptyList())
     val devices: StateFlow<List<ScooterDevice>> = _devices.asStateFlow()
@@ -29,21 +35,58 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
     val connectedAddress: StateFlow<String?> = _connectedAddress.asStateFlow()
 
     private val deviceMap = linkedMapOf<String, ScooterDevice>()
+    private var appContext: Context? = null
     private var adapter: BluetoothAdapter? = null
     private var gattClient: ScooterGattClient? = null
+
+    private fun nickPrefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(PREFS_NICK, Context.MODE_PRIVATE)
+
+    /** Nom d'affichage : surnom utilisateur > vrai nom détecté > fallback générique. */
+    private fun displayNameFor(context: Context, address: String, advertisedName: String?): String {
+        val upper = address.uppercase(Locale.ROOT)
+        val userNick = nickPrefs(context).getString(KEY_NICK_PREFIX + upper, null)
+        if (userNick?.isNotBlank() == true) return userNick.trim()
+        advertisedName?.trim()?.let { candidate ->
+            if (candidate.isNotBlank() && !BluetoothDeviceResolver.isGenericUnknown(candidate) && candidate.lowercase(Locale.ROOT) != "trottinette") return candidate
+        }
+        return "Trottinette (${if (address.length >= 5) address.takeLast(5) else "BLE"})"
+    }
+
+    /** Enregistre un surnom utilisateur pour une trottinette (adresse MAC). */
+    fun setNickname(context: Context, address: String, nickname: String) {
+        val trimmed = nickname.trim()
+        if (trimmed.isBlank()) return
+        val prefs = nickPrefs(context)
+        prefs.edit().putString(KEY_NICK_PREFIX + address.uppercase(Locale.ROOT), trimmed).apply()
+        val cur = deviceMap[address]
+        if (cur != null) {
+            deviceMap[address] = cur.copy(name = trimmed)
+            publish()
+        }
+    }
 
     private val scanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
             if (!isHardScooterMatch(result)) return
             val address = result.device.address ?: return
-            val resolved = com.droid.Deadcow.BluetoothDeviceResolver.resolve(result.device, result.scanRecord)
-            val name = if (resolved.isUserNamed) {
-                resolved.name
-            } else if (!resolved.manufacturer.isNullOrBlank()) {
-                "${resolved.manufacturer} Scooter"
-            } else {
-                "Trottinette (${if (address.length >= 5) address.takeLast(5) else "BLE"})"
+            val scanRecord = result.scanRecord
+
+            val category = runCatching {
+                com.droid.Deadcow.BluetoothDeviceResolver.resolve(result.device, scanRecord).category
+            }.getOrNull().orEmpty()
+            if (category.equals("Audio", ignoreCase = true)) return
+            val rawName = (result.device.name ?: scanRecord?.deviceName ?: "").lowercase(Locale.ROOT)
+            if (rawName.contains("écouteur") || rawName.contains("casque") ||
+                rawName.contains("headphone") || rawName.contains("headset") ||
+                rawName.contains("buds") || rawName.contains("speaker") ||
+                rawName.contains("freebuds") || rawName.contains("airpod")) {
+                return
             }
+
+            val resolved = com.droid.Deadcow.BluetoothDeviceResolver.resolve(result.device, scanRecord)
+            val ctx = appContext ?: return
+            val name = displayNameFor(ctx, address, resolved.name)
             val rssi = result.rssi
             val existing = deviceMap[address]
             deviceMap[address] = (existing ?: ScooterDevice(address, name, rssi)).copy(
@@ -70,6 +113,7 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun startScan(context: Context) {
+        appContext = context.applicationContext
         ensureAdapter(context)
         val a = adapter ?: return
         if (!a.isEnabled) return
@@ -170,7 +214,7 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
 
                 override fun onCommandResult(ok: Boolean, label: String) {
                     updateDevice(scooter.address) {
-                        it.copy(statusMessage = if (ok) "$label ✓" else "$label failed")
+                        it.copy(statusMessage = if (ok) "$label " else "$label failed")
                     }
                 }
 

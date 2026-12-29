@@ -1271,7 +1271,6 @@ fun Keyboard(
             PlumModifier(hidConnection, "MOD_RCTRL", label = "Ctrl", modifier = key(1.5f))
         }
 
-        // Layout toggle (AZERTY/QWERTY)
         Row(
             modifier = Modifier
                 .fillMaxWidth()

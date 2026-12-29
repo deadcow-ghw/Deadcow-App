@@ -103,7 +103,6 @@ object Helper {
         android.util.Log.d("BLESpam", msg)
     }
 
-    // --- Tracking d'événements pentest Wi-Fi (CVE) ---
     fun trackWifiBruteSuccess(context: android.content.Context) {
         try {
             val prefs = context.getSharedPreferences("DeadcowStats", android.content.Context.MODE_PRIVATE)

@@ -33,13 +33,13 @@ enum class DeadcowRankTier(
     val color: Color,
     val description: String,
 ) {
-    NEOPHYTE("🌱 Veau Débutant", "🌱", 0L, Color(0xFF81C784), "Premiers pas dans l'écosystème cyber Deadcow."),
-    SCOUT("⚡ Scout des Fréquences", "⚡", 500L, Color(0xFF64B5F6), "Exploration active des bandes BLE, IR et NFC."),
-    SENTINEL("🛡️ Sentinelle Bovine", "🛡️", 1_500L, Color(0xFFFFB74D), "Maîtrise des protocoles radio et émissions."),
-    WARRIOR("⚔️ Guerrier Deadcow", "⚔️", 3_500L, Color(0xFFFF8A65), "Combattant chevronné des interférences et paquets."),
-    CYBER_BULL("🐂 Cyber Taureau", "🐂", 7_500L, Color(0xFFE57373), "Force brute du spectre électromagnétique."),
-    WAVE_LORD("👑 Seigneur des Ondes", "👑", 15_000L, Color(0xFFBA68C8), "Domination avancée des communications sans-fil."),
-    APEX_LEGEND("🌌 Légende Apex Deadcow", "🌌", 30_000L, Color(0xFFFFD700), "Le sommet ultime de l'élite Deadcow.")
+    NEOPHYTE(" Veau Débutant", "", 0L, Color(0xFF81C784), "Premiers pas dans l'écosystème cyber Deadcow."),
+    SCOUT(" Scout des Fréquences", "", 500L, Color(0xFF64B5F6), "Exploration active des bandes BLE, IR et NFC."),
+    SENTINEL(" Sentinelle Bovine", "", 1_500L, Color(0xFFFFB74D), "Maîtrise des protocoles radio et émissions."),
+    WARRIOR(" Guerrier Deadcow", "", 3_500L, Color(0xFFFF8A65), "Combattant chevronné des interférences et paquets."),
+    CYBER_BULL(" Cyber Taureau", "", 7_500L, Color(0xFFE57373), "Force brute du spectre électromagnétique."),
+    WAVE_LORD(" Seigneur des Ondes", "", 15_000L, Color(0xFFBA68C8), "Domination avancée des communications sans-fil."),
+    APEX_LEGEND(" Légende Apex Deadcow", "", 30_000L, Color(0xFFFFD700), "Le sommet ultime de l'élite Deadcow.")
 }
 
 data class LeaderboardEntry(
@@ -215,7 +215,6 @@ fun DeadcowLeaderboardDialog(
                     .fillMaxWidth()
                     .padding(18.dp)
             ) {
-                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -259,7 +258,6 @@ fun DeadcowLeaderboardDialog(
 
                 Spacer(Modifier.height(10.dp))
 
-                // Score card
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
@@ -318,7 +316,6 @@ fun DeadcowLeaderboardDialog(
 
                 Spacer(Modifier.height(10.dp))
 
-                // Navigation Tabs
                 TabRow(
                     selectedTabIndex = selectedTab,
                     containerColor = Color.Transparent,
@@ -344,10 +341,8 @@ fun DeadcowLeaderboardDialog(
 
                 Spacer(Modifier.height(8.dp))
 
-                // Tab Content
                 when (selectedTab) {
                     0 -> {
-                        // Real stats breakdown
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -382,7 +377,6 @@ fun DeadcowLeaderboardDialog(
                         }
                     }
                     1 -> {
-                        // Discovered peers + user
                         if (leaderboard.size <= 1) {
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
@@ -445,9 +439,9 @@ fun DeadcowLeaderboardDialog(
                                     ) {
                                         Text(
                                             text = when (entry.rank) {
-                                                1 -> "🥇"
-                                                2 -> "🥈"
-                                                3 -> "🥉"
+                                                1 -> ""
+                                                2 -> ""
+                                                3 -> ""
                                                 else -> "#${entry.rank}"
                                             },
                                             style = MaterialTheme.typography.bodyMedium,
@@ -482,7 +476,6 @@ fun DeadcowLeaderboardDialog(
                         }
                     }
                     2 -> {
-                        // Tiers list
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
